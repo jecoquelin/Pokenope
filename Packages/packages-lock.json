@@ -338,9 +338,9 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.xr.picoxr": {
-      "version": "file:C:/Users/Fanni/Downloads/PICO Unity Integration SDK-3.2.0-20250707/PICO Unity Integration SDK-3.2.0-20250707",
+      "version": "file:PICO-Unity-Integration-SDK-main",
       "depth": 0,
-      "source": "local",
+      "source": "embedded",
       "dependencies": {
         "com.unity.xr.management": "4.0.0",
         "com.unity.xr.interaction.toolkit": "2.0.0",

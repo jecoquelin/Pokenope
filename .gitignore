@@ -108,3 +108,6 @@ InitTestScene*.unity*
 # --- VS Code ---
 .vscode/
 .history/
+
+# --- Pico SDK ---
+PICO-Unity-Integration-SDK-main/
