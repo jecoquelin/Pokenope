@@ -111,3 +111,7 @@ InitTestScene*.unity*
 
 # --- Pico SDK ---
 PICO-Unity-Integration-SDK-main/
+
+# Fichier extérieurs au projet
+External/*
+!External/.gitkeep
