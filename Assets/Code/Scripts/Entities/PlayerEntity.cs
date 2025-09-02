@@ -1,0 +1,81 @@
+using JetBrains.Annotations;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerEntity : Entity
+{
+    [CanBeNull] private Interactable _currentInteractable;
+    
+    void Start()
+    {
+        
+    }
+
+    void Update()
+    {
+        
+    }
+
+    /// <summary>
+    /// Only for debugging purposes
+    /// </summary>
+    /// <param name="amount"></param>
+    /// <param name="attacker"></param>
+    /// <returns></returns>
+    public override bool TakeDamage(float amount, Entity attacker = null)
+    {
+        var taken = base.TakeDamage(amount, attacker);
+        Debug.Log($"Player took {amount} damage, current health: {health}");
+        return taken;
+    }
+    
+    protected override void OnDie()
+    {
+        // Custom death behavior for player
+        Debug.Log("Player has died!");
+    }
+
+    
+    
+    public void SetCurrentInteractable([CanBeNull] Interactable interactable = null)
+    {
+        Debug.Log("Setting current interactable to: " + (interactable != null ? interactable.name : "null"));
+        _currentInteractable = interactable;
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        var interactable = other.GetComponent<Interactable>();
+        if (interactable == null) return;
+        
+        SetCurrentInteractable(interactable);
+    }
+    
+    private void OnTriggerExit(Collider other)
+    {
+        var interactable = other.GetComponent<Interactable>();
+        if (interactable == null) return;
+        
+        if (_currentInteractable == interactable)
+            SetCurrentInteractable();
+    }
+
+    public void OnInteract(InputAction.CallbackContext context)
+    {
+        if (!context.canceled) return;
+        if (_currentInteractable == null) return;
+        _currentInteractable.Interact(this);
+    }
+
+
+    public override Vector3 GetAttackDirection()
+    {
+        return Camera.main?.transform.forward ?? base.GetAttackDirection();
+    }
+
+    public void OnAttack(InputAction.CallbackContext context)
+    {
+        if (!context.canceled) return;
+        attackSystem?.PerformAttack(0);
+    }
+}
