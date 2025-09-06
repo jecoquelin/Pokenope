@@ -20,7 +20,7 @@ public class AttackSystem : MonoBehaviour
         if (attackEntry.lastAttackTime > 0 && Time.time < attackEntry.lastAttackTime + attackEntry.cooldown)
             return false;
         
-        attack.Execute(from, from.GetAttackStartPosition(), from.GetAttackDirection());
+        attack.Execute(from);
         
         attackEntry.lastAttackTime = Time.time;
         

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4655908225629743204}
   - component: {fileID: 4950657040646439782}
   - component: {fileID: 6984856871638585312}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Bullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -99,7 +99,7 @@ GameObject:
   - component: {fileID: 1750951768730942352}
   - component: {fileID: 7772399315700473794}
   - component: {fileID: 5972036259489870987}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: EmberProjectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -215,7 +215,7 @@ GameObject:
   - component: {fileID: 3860017838335481548}
   - component: {fileID: 738557567688111335}
   - component: {fileID: 7340745366005065029}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Flames
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -104,4 +104,10 @@ public class PlayerEntity : Entity
         if (!context.canceled) return;
         AttackSystem.PerformAttack(1, this);
     }
+    
+    public void OnSpecialAttack(InputAction.CallbackContext context)
+    {
+        if (!context.canceled) return;
+        AttackSystem.PerformAttack(2, this);
+    }
 }

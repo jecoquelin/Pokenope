@@ -7,8 +7,10 @@ public class ProjectileAttackBase : AttackBase
 {
     [SerializeField] private GameObject projectilePrefab;
     
-    public override void Execute(Entity attacker, Vector3 startPosition, Vector3 direction)
+    public override void Execute(Entity attacker)
     {
+        var startPosition = attacker.GetAttackStartPosition();
+        var direction = attacker.GetAttackDirection();
         var projectile = Instantiate(projectilePrefab, startPosition, attacker.transform.rotation);
         var projectileComponent = projectile.GetComponent<Projectile>();
         projectileComponent.SetOwner(attacker);
@@ -17,6 +19,6 @@ public class ProjectileAttackBase : AttackBase
         // Throw the projectile in the specified direction
         // var rigidbody = projectile.GetComponent<Rigidbody>();
         // rigidbody.linearVelocity = direction * 50f;
-        
+         
     }
 }
