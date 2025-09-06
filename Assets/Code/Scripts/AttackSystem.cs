@@ -3,15 +3,16 @@ using UnityEngine;
 
 public class AttackSystem : MonoBehaviour
 {
-    [SerializeField] private AttackBase[] attacks;
+    public AttackBase[] attacks;
     
-    public bool PerformAttack(int index)
+    public bool PerformAttack(int index, Entity from)
     {
         if (index < 0 || index >= attacks.Length)
             return false;
 
         var attack = attacks[index];
-        Instantiate(attack, transform.position, transform.rotation);
+        
+        attack.Execute(from, transform.position, from.GetAttackDirection());
         
         return true;
     }

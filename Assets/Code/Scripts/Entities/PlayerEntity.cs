@@ -6,6 +6,11 @@ public class PlayerEntity : Entity
 {
     [CanBeNull] private Interactable _currentInteractable;
     
+    public static Camera GetCamera()
+    {
+        return Camera.main;
+    }
+    
     void Start()
     {
         
@@ -70,12 +75,12 @@ public class PlayerEntity : Entity
 
     public override Vector3 GetAttackDirection()
     {
-        return Camera.main?.transform.forward ?? base.GetAttackDirection();
+        return GetCamera().transform.forward;
     }
 
     public void OnAttack(InputAction.CallbackContext context)
     {
         if (!context.canceled) return;
-        attackSystem?.PerformAttack(0);
+        attackSystem?.PerformAttack(0, this);
     }
 }

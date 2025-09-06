@@ -2,24 +2,21 @@ using System;
 using JetBrains.Annotations;
 using UnityEngine;
 
-public abstract class ProjectileAttackBase : AttackBase
+[CreateAssetMenu(menuName = "Game/Entity/Attacks/Projectile Attack Base", fileName = "New Projectile Attack")]
+public class ProjectileAttackBase : AttackBase
 {
     [SerializeField] private GameObject projectilePrefab;
-    //
-    // private void OnValidate()
-    // {
-    //     if (projectilePrefab == null)
-    //     {
-    //         Debug.LogWarning($"{nameof(projectilePrefab)} est vide sur {gameObject.name}", this);
-    //     }
-    //     else if (projectilePrefab.GetComponent<Projectile>() == null)
-    //     {
-    //         Debug.LogWarning($"{nameof(projectilePrefab)} n'a pas de composant {nameof(Projectile)} sur {gameObject.name}", this);
-    //     }
-    // }
     
-    public override void Execute(Entity attacker)
+    public override void Execute(Entity attacker, Vector3 startPosition, Vector3 direction)
     {
-        Instantiate(projectilePrefab, attacker.transform.position + attacker.transform.forward, Quaternion.identity);
+        var projectile = Instantiate(projectilePrefab, startPosition, attacker.transform.rotation);
+        var projectileComponent = projectile.GetComponent<Projectile>();
+        projectileComponent.SetOwner(attacker);
+        projectileComponent.SetDirection(direction);
+        
+        // Throw the projectile in the specified direction
+        // var rigidbody = projectile.GetComponent<Rigidbody>();
+        // rigidbody.linearVelocity = direction * 50f;
+        
     }
 }
