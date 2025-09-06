@@ -1,19 +1,43 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 public class AttackSystem : MonoBehaviour
 {
-    public AttackBase[] attacks;
+    [SerializeField] public AttackEntry[] attackEntries;
+    
+    private bool IsValidIndex(int index)
+    {
+        return index >= 0 && index < attackEntries.Length;
+    }
     
     public bool PerformAttack(int index, Entity from)
     {
-        if (index < 0 || index >= attacks.Length)
+        if (!IsValidIndex(index))
             return false;
 
-        var attack = attacks[index];
+        var attackEntry = attackEntries[index];
+        var attack = attackEntry.attack;
+
+        if (attackEntry.lastAttackTime > 0 && Time.time < attackEntry.lastAttackTime + attackEntry.cooldown)
+            return false;
         
         attack.Execute(from, from.GetAttackStartPosition(), from.GetAttackDirection());
         
+        attackEntry.lastAttackTime = Time.time;
+        
         return true;
+    }
+    
+    public float GetRemainingCooldown(int index)
+    {
+        if (!IsValidIndex(index))
+            return 0;
+
+        var attackEntry = attackEntries[index];
+        
+        if (attackEntry.lastAttackTime <= 0)
+            return 0;
+
+        var remaining = (attackEntry.lastAttackTime + attackEntry.cooldown) - Time.time;
+        return Mathf.Max(0, remaining);
     }
 }

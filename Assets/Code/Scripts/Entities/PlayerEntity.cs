@@ -1,9 +1,13 @@
+using System;
 using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 
 public class PlayerEntity : Entity
 {
+    [SerializeField] private HUDController hud;
+    
     [CanBeNull] private Interactable _currentInteractable;
 
     private GameObject _attackPoint;
@@ -21,6 +25,11 @@ public class PlayerEntity : Entity
     void Update()
     {
         
+    }
+
+    private void FixedUpdate()
+    {
+        hud.UpdateAttacks(AttackSystem);
     }
 
     /// <summary>
@@ -87,6 +96,12 @@ public class PlayerEntity : Entity
     public void OnAttack(InputAction.CallbackContext context)
     {
         if (!context.canceled) return;
-        attackSystem?.PerformAttack(0, this);
+        AttackSystem.PerformAttack(0, this);
+    }
+    
+    public void OnSecondaryAttack(InputAction.CallbackContext context)
+    {
+        if (!context.canceled) return;
+        AttackSystem.PerformAttack(1, this);
     }
 }

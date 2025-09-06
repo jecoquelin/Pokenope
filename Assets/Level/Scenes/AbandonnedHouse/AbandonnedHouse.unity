@@ -609,6 +609,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52a51f13460f94a618a4ba4340603e2a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1970265525 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4580993961078068935, guid: 94dd542cd3ec5401bb95cccccfc47dde, type: 3}
+  m_PrefabInstance: {fileID: 146630819434577310}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1af0aaa8952c486fb1a8f4d4921e17b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &146630819434577310
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -618,8 +629,36 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 492568597928284361, guid: 94dd542cd3ec5401bb95cccccfc47dde, type: 3}
+      propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 492568597928284361, guid: 94dd542cd3ec5401bb95cccccfc47dde, type: 3}
+      propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 492568597928284361, guid: 94dd542cd3ec5401bb95cccccfc47dde, type: 3}
+      propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1970265525}
+    - target: {fileID: 492568597928284361, guid: 94dd542cd3ec5401bb95cccccfc47dde, type: 3}
+      propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 492568597928284361, guid: 94dd542cd3ec5401bb95cccccfc47dde, type: 3}
       propertyPath: m_ActionEvents.Array.data[2].m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: OnAttack
+      objectReference: {fileID: 0}
+    - target: {fileID: 492568597928284361, guid: 94dd542cd3ec5401bb95cccccfc47dde, type: 3}
+      propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnSecondaryAttack
+      objectReference: {fileID: 0}
+    - target: {fileID: 492568597928284361, guid: 94dd542cd3ec5401bb95cccccfc47dde, type: 3}
+      propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayerEntity, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 492568597928284361, guid: 94dd542cd3ec5401bb95cccccfc47dde, type: 3}
+      propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 633698148872137930, guid: 94dd542cd3ec5401bb95cccccfc47dde, type: 3}
       propertyPath: m_Name
@@ -665,10 +704,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5291212765631345378, guid: 94dd542cd3ec5401bb95cccccfc47dde, type: 3}
-      propertyPath: m_RequestedTrackingOriginMode
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 8182320999940745280, guid: 94dd542cd3ec5401bb95cccccfc47dde, type: 3}
       propertyPath: attacks.Array.size
       value: 1
@@ -677,22 +712,10 @@ PrefabInstance:
       propertyPath: 'attacks.Array.data[0]'
       value: 
       objectReference: {fileID: 11400000, guid: 74f76369f01744a399e011a023a62d5f, type: 2}
-    - target: {fileID: 8970691226558741271, guid: 94dd542cd3ec5401bb95cccccfc47dde, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8970691226558741271, guid: 94dd542cd3ec5401bb95cccccfc47dde, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8970691226558741271, guid: 94dd542cd3ec5401bb95cccccfc47dde, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8970691226558741271, guid: 94dd542cd3ec5401bb95cccccfc47dde, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
+    - target: {fileID: 8182320999940745280, guid: 94dd542cd3ec5401bb95cccccfc47dde, type: 3}
+      propertyPath: attackEntries.Array.data[1].attack
+      value: 
+      objectReference: {fileID: 11400000, guid: e1712cff35a834dcebb2c4ce1bca3dfa, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

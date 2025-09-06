@@ -1,6 +1,7 @@
 using JetBrains.Annotations;
 using UnityEngine;
 
+[RequireComponent(typeof(AttackSystem))]
 public abstract class Entity : MonoBehaviour
 {
     [SerializeField] protected float health = 100f;
@@ -8,18 +9,13 @@ public abstract class Entity : MonoBehaviour
     [SerializeField] protected float moveSpeed = 5f;
     [SerializeField] protected bool invincible = false;
     [Tooltip("Reference to the attack system component. If null, the entity will search for an AttackSystem component on itself. If none is found, attacks will be disabled.")]
-    [SerializeField] [CanBeNull] protected AttackSystem attackSystem;
+    
+    protected AttackSystem AttackSystem;
     
     protected virtual void Awake()
     {
-        if (CannotAttack)
-            attackSystem = GetComponent<AttackSystem>();
+        AttackSystem = GetComponent<AttackSystem>();
     }
-    
-    /// <summary>
-    /// Indicates whether the entity can perform attacks. This is true if an AttackSystem component is assigned or found on the entity.
-    /// </summary>
-    public bool CannotAttack => attackSystem == null;
 
     public float Health => health;
     public float MaxHealth => maxHealth;

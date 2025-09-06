@@ -477,6 +477,8 @@ GameObject:
   - component: {fileID: 1950107018090930955}
   - component: {fileID: 2204187288368059114}
   - component: {fileID: 8182320999940745280}
+  - component: {fileID: 5133918297511322688}
+  - component: {fileID: 661899042573225175}
   m_Layer: 0
   m_Name: PlayerObject
   m_TagString: Player
@@ -517,6 +519,7 @@ MonoBehaviour:
   moveSpeed: 5
   invincible: 0
   attackSystem: {fileID: 0}
+  hud: {fileID: 5133918297511322688}
 --- !u!114 &492568597928284361
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -707,5 +710,42 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2168c8728f53489c9098840c6324a6e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  attacks:
-  - {fileID: 0}
+  attackEntries:
+  - attack: {fileID: 11400000, guid: 74f76369f01744a399e011a023a62d5f, type: 2}
+    cooldown: 1
+    lastAttackTime: 0
+  - attack: {fileID: 11400000, guid: 74f76369f01744a399e011a023a62d5f, type: 2}
+    cooldown: 10
+    lastAttackTime: 0
+--- !u!114 &5133918297511322688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5356804318849234204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd01687415a924942b61f9ff78ed8b16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hudDocument: {fileID: 661899042573225175}
+--- !u!114 &661899042573225175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5356804318849234204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_PanelSettings: {fileID: 11400000, guid: 08864ad0f4eee4a4aad5393df5f933e9, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: 45de54c852bf640668b64e3854e41859, type: 3}
+  m_SortingOrder: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
