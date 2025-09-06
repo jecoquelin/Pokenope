@@ -28,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.19259672, y: 0.19259672, z: 0.19259672}
+  m_LocalScale: {x: 0.08534924, y: 0.08534924, z: 0.08534924}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3963114738599736284}
@@ -136,7 +136,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   damage: 10
-  speed: 20
+  speed: 30
   lifeTime: 5
 --- !u!54 &1750951768730942352
 Rigidbody:
@@ -231,7 +231,7 @@ Transform:
   m_GameObject: {fileID: 5985630848566585286}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0.149}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.07329877, y: 0.07329877, z: 0.07329877}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -245,9 +245,9 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5985630848566585286}
   serializedVersion: 8
-  lengthInSec: 5
-  simulationSpeed: 4.73
-  stopAction: 0
+  lengthInSec: 30
+  simulationSpeed: 8.8
+  stopAction: 2
   cullingMode: 0
   ringBufferMode: 0
   ringBufferLoopRange: {x: 0, y: 1}
@@ -319,8 +319,8 @@ ParticleSystem:
     enabled: 1
     startLifetime:
       serializedVersion: 2
-      minMaxState: 1
-      scalar: 5
+      minMaxState: 0
+      scalar: 10
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -491,23 +491,23 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.5
+      scalar: 0.34
       minScalar: 1
       maxCurve:
         serializedVersion: 2
         m_Curve:
         - serializedVersion: 3
           time: 0
-          value: 1
-          inSlope: 0
-          outSlope: 0
+          value: 0.02189064
+          inSlope: 1.9712093
+          outSlope: 1.9712093
           tangentMode: 0
           weightedMode: 0
           inWeight: 0.33333334
-          outWeight: 0.33333334
+          outWeight: 0.035211265
         - serializedVersion: 3
-          time: 1
-          value: 1
+          time: 0.043216705
+          value: 0.28792
           inSlope: 0
           outSlope: 0
           tangentMode: 0
@@ -815,7 +815,7 @@ ParticleSystem:
     gravityModifier:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.005
+      scalar: 0
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -868,11 +868,11 @@ ParticleSystem:
   ShapeModule:
     serializedVersion: 6
     enabled: 1
-    type: 8
-    angle: 9.884194
+    type: 4
+    angle: 4
     length: 3.2477553
     boxThickness: {x: 0, y: 0, z: 0}
-    radiusThickness: 0.43300503
+    radiusThickness: 1
     donutRadius: 0.2
     m_Position: {x: 0, y: 0, z: 0}
     m_Rotation: {x: 0, y: 0, z: 0}
@@ -955,7 +955,7 @@ ParticleSystem:
     sphericalDirectionAmount: 0
     randomPositionAmount: 0
     radius:
-      value: 0.9960688
+      value: 0.02
       mode: 0
       spread: 0
       speed:
@@ -1073,15 +1073,15 @@ ParticleSystem:
     serializedVersion: 4
     rateOverTime:
       serializedVersion: 2
-      minMaxState: 1
-      scalar: 50
+      minMaxState: 0
+      scalar: 40
       minScalar: 10
       maxCurve:
         serializedVersion: 2
         m_Curve:
         - serializedVersion: 3
           time: 0
-          value: 0.3251673
+          value: 1
           inSlope: 0
           outSlope: 0
           tangentMode: 0
@@ -1191,7 +1191,7 @@ ParticleSystem:
         m_Curve:
         - serializedVersion: 3
           time: 0
-          value: 0.22988892
+          value: 0.10775757
           inSlope: 0.067866035
           outSlope: 0.067866035
           tangentMode: 0
@@ -1199,13 +1199,31 @@ ParticleSystem:
           inWeight: 0
           outWeight: 0.23230088
         - serializedVersion: 3
-          time: 1
-          value: 0.41889036
-          inSlope: 0.3476238
-          outSlope: 0.3476238
+          time: 0.16887972
+          value: 0.2551371
+          inSlope: 0.58963287
+          outSlope: 0.58963287
           tangentMode: 0
           weightedMode: 0
-          inWeight: 0.09513277
+          inWeight: 0.33333334
+          outWeight: 0.15777765
+        - serializedVersion: 3
+          time: 0.54419
+          value: 0.2617245
+          inSlope: -0.62074536
+          outSlope: -0.62074536
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.16380492
+          outWeight: 0.12673703
+        - serializedVersion: 3
+          time: 1
+          value: 0
+          inSlope: -0.025146794
+          outSlope: -0.025146794
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.16499591
           outWeight: 0
         m_PreInfinity: 2
         m_PostInfinity: 2
@@ -1574,8 +1592,8 @@ ParticleSystem:
     serializedVersion: 2
     enabled: 1
     mode: 1
-    timeMode: 0
-    fps: 30
+    timeMode: 2
+    fps: 3
     frameOverTime:
       serializedVersion: 2
       minMaxState: 1
@@ -1631,8 +1649,8 @@ ParticleSystem:
         m_RotationOrder: 4
     startFrame:
       serializedVersion: 2
-      minMaxState: 0
-      scalar: 0
+      minMaxState: 3
+      scalar: 0.875
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -1691,10 +1709,14 @@ ParticleSystem:
     uvChannelMask: -1
     rowMode: 1
     sprites:
-    - sprite: {fileID: 2061895630, guid: ba73332ee502344fab9c9acf17ba1925, type: 3}
-    - sprite: {fileID: -119096826, guid: ba73332ee502344fab9c9acf17ba1925, type: 3}
-    - sprite: {fileID: -2135352040, guid: ba73332ee502344fab9c9acf17ba1925, type: 3}
-    - sprite: {fileID: -633206859, guid: ba73332ee502344fab9c9acf17ba1925, type: 3}
+    - sprite: {fileID: 758525130, guid: 1aa717e9e8d7e4b08a7f22be42dd1089, type: 3}
+    - sprite: {fileID: -733623757, guid: 1aa717e9e8d7e4b08a7f22be42dd1089, type: 3}
+    - sprite: {fileID: 1681241970, guid: 1aa717e9e8d7e4b08a7f22be42dd1089, type: 3}
+    - sprite: {fileID: -32845100, guid: 1aa717e9e8d7e4b08a7f22be42dd1089, type: 3}
+    - sprite: {fileID: 1014721957, guid: 1aa717e9e8d7e4b08a7f22be42dd1089, type: 3}
+    - sprite: {fileID: -1318139372, guid: 1aa717e9e8d7e4b08a7f22be42dd1089, type: 3}
+    - sprite: {fileID: 1341676440, guid: 1aa717e9e8d7e4b08a7f22be42dd1089, type: 3}
+    - sprite: {fileID: 1583700305, guid: 1aa717e9e8d7e4b08a7f22be42dd1089, type: 3}
     flipU: 0
     flipV: 0
   VelocityModule:
@@ -2892,11 +2914,11 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
   NoiseModule:
-    enabled: 0
+    enabled: 1
     strength:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 1.57
+      scalar: 0.19
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -3053,16 +3075,16 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     separateAxes: 0
-    frequency: 1.02
-    damping: 1
-    octaves: 1
+    frequency: 2.59
+    damping: 0
+    octaves: 3
     octaveMultiplier: 0.5
-    octaveScale: 2
+    octaveScale: 1
     quality: 1
     scrollSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.27
+      scalar: 0
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -3274,8 +3296,8 @@ ParticleSystem:
     remapEnabled: 0
     positionAmount:
       serializedVersion: 2
-      minMaxState: 1
-      scalar: 1
+      minMaxState: 0
+      scalar: 0.02
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -3381,7 +3403,7 @@ ParticleSystem:
     sizeAmount:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 8.35
+      scalar: 0
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -4027,7 +4049,7 @@ ParticleSystem:
       emitProbability: 1
   LightsModule:
     enabled: 0
-    ratio: 0
+    ratio: 1
     light: {fileID: 0}
     randomDistribution: 1
     color: 1
@@ -4089,7 +4111,7 @@ ParticleSystem:
     intensityCurve:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 1
+      scalar: 55.81
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -4202,7 +4224,7 @@ ParticleSystem:
     textureScale: {x: 1, y: 1}
     ribbonCount: 1
     shadowBias: 0.5
-    worldSpace: 0
+    worldSpace: 1
     dieWithParticles: 1
     sizeAffectsWidth: 1
     sizeAffectsLifetime: 0
@@ -4214,7 +4236,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 1, g: 1, b: 1, a: 1}
+      maxColor: {r: 1, g: 0.53187966, b: 0, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -4332,7 +4354,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 1, g: 1, b: 1, a: 1}
+      maxColor: {r: 0.98765564, g: 1, b: 0, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -4976,7 +4998,7 @@ ParticleSystemRenderer:
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
-  m_MotionVectors: 1
+  m_MotionVectors: 0
   m_LightProbeUsage: 0
   m_ReflectionProbeUsage: 0
   m_RayTracingMode: 0
@@ -5031,7 +5053,7 @@ ParticleSystemRenderer:
   m_VertexStreams: 00010304
   m_UseCustomTrailVertexStreams: 0
   m_TrailVertexStreams: 00010304
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
   m_Mesh1: {fileID: 0}
   m_Mesh2: {fileID: 0}
   m_Mesh3: {fileID: 0}

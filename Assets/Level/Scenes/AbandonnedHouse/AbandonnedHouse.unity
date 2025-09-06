@@ -665,6 +665,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5291212765631345378, guid: 94dd542cd3ec5401bb95cccccfc47dde, type: 3}
+      propertyPath: m_RequestedTrackingOriginMode
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8182320999940745280, guid: 94dd542cd3ec5401bb95cccccfc47dde, type: 3}
       propertyPath: attacks.Array.size
       value: 1

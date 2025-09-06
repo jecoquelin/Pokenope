@@ -12,7 +12,7 @@ public class AttackSystem : MonoBehaviour
 
         var attack = attacks[index];
         
-        attack.Execute(from, transform.position, from.GetAttackDirection());
+        attack.Execute(from, from.GetAttackStartPosition(), from.GetAttackDirection());
         
         return true;
     }

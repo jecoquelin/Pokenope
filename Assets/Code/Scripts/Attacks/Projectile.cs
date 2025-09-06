@@ -13,20 +13,22 @@ public class Projectile : MonoBehaviour
     
     private Rigidbody _rb;
     
-    private void Start()
+    private void Awake()
     {
         Destroy(gameObject, lifeTime);
         _rb = GetComponent<Rigidbody>();
-        _rb.linearVelocity = transform.forward * speed;
     }
 
     private void OnOverlap(GameObject other)
     {
         var entity = other.GetComponent<Entity>();
-        if (entity == null) return;
-        if (entity == _owner) return;
-        
-        entity.TakeDamage(damage);
+
+        if (entity != null)
+        {
+            if (entity == _owner) return;
+            entity.TakeDamage(damage);
+        }
+            
 
         Destroy(gameObject);
     }

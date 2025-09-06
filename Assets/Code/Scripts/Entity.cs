@@ -53,7 +53,12 @@ public abstract class Entity : MonoBehaviour
     {
         return !IsAlive();
     }
-    
+
+
+    public virtual Vector3 GetAttackStartPosition()
+    {
+        return transform.position;
+    }
     
     public virtual Vector3 GetAttackDirection()
     {

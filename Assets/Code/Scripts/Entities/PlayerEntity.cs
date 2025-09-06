@@ -5,6 +5,8 @@ using UnityEngine.InputSystem;
 public class PlayerEntity : Entity
 {
     [CanBeNull] private Interactable _currentInteractable;
+
+    private GameObject _attackPoint;
     
     public static Camera GetCamera()
     {
@@ -13,7 +15,7 @@ public class PlayerEntity : Entity
     
     void Start()
     {
-        
+        _attackPoint = gameObject.transform.Find("AttackPoint").gameObject;
     }
 
     void Update()
@@ -72,6 +74,10 @@ public class PlayerEntity : Entity
         _currentInteractable.Interact(this);
     }
 
+    public override Vector3 GetAttackStartPosition()
+    {
+        return _attackPoint.transform.position;
+    }
 
     public override Vector3 GetAttackDirection()
     {
