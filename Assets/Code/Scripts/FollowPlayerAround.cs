@@ -29,6 +29,10 @@ public class FollowPlayerAround : MonoBehaviour
     {
         SetGameObjectVisible(false, true);
         _object = transform;
+        if (!cameraOfPlayer)
+        {
+            cameraOfPlayer = Camera.main.transform;
+        }
     }
     void OnTriggerEnter(Collider other)
     {

@@ -50,8 +50,6 @@ public class PlayerEntity : Entity
         // Custom death behavior for player
         Debug.Log("Player has died!");
     }
-
-    
     
     public void SetCurrentInteractable([CanBeNull] Interactable interactable = null)
     {
@@ -63,17 +61,19 @@ public class PlayerEntity : Entity
     {
         var interactable = other.GetComponent<Interactable>();
         if (interactable == null) return;
-        
+
         SetCurrentInteractable(interactable);
+        interactable.OnEnterArea(this);
     }
-    
+
     private void OnTriggerExit(Collider other)
     {
         var interactable = other.GetComponent<Interactable>();
         if (interactable == null) return;
-        
+
         if (_currentInteractable == interactable)
             SetCurrentInteractable();
+            interactable.OnExitArea(this);
     }
 
     public void OnInteract(InputAction.CallbackContext context)
