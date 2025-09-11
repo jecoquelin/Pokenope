@@ -1,0 +1,97 @@
+.hud-section {
+    margin: 50px;
+    position: absolute;
+}
+
+.hud-corner-tl {
+    top: 0;
+    left: 0;
+}
+
+.hud-corner-tr {
+    top: 0;
+    right: 0;
+}
+
+.hud-corner-bl {
+    bottom: 0;
+    left: 0;
+}
+
+.hud-corner-br {
+    bottom: 0;
+    right: 0;
+}
+
+
+
+/***********************/
+/*** ATTACKS SECTION ***/
+/***********************/
+
+#Attacks.hud-section {
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+#Attacks.hud-section .hud-attack {
+    width: 75px;
+    height: 75px;
+    min-width: 50px;
+    max-width: 100px;
+    min-height: 50px;
+    max-height: 100px;
+    
+    padding: 5px;
+    margin: 10px;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    background-color: transparent;
+    background-position: center;
+    
+    border-radius: 50%;
+    border-color: rgba(0, 0, 0, 0.5);
+    border-width: 3px;
+    
+    font-size: 20px;
+    -unity-text-align: middle-center;
+}
+
+#Attacks.hud-section .hud-attack Label {
+    width: 100%;
+    height: 100%;
+
+    padding: 0;
+    margin: 0;
+    
+    position: absolute;
+    top: 0;
+    left: 0;
+    
+    opacity: 0.0;
+    
+    text-shadow: 0 0 3 rgba(255, 255, 255, 0.5);
+}
+
+#Attacks.hud-section .hud-attack .hud-attack-icon {
+    width: 75%;
+    height: 75%;
+
+    background-position: center;
+    background-size: contain;
+
+    opacity: 1;
+}
+
+/* Attack Cooldown State */
+#Attacks.hud-section .hud-attack.hud-attack-cooldown .hud-attack-icon {
+    opacity: 0.4;
+}
+
+#Attacks.hud-section .hud-attack.hud-attack-cooldown Label {
+    opacity: 1.0;
+}

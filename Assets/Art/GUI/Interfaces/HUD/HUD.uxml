@@ -1,0 +1,18 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="Layers" class="hud-layers" style="flex-grow: 1;">
+        <ui:VisualElement name="Attacks" class="hud-section hud-corner-br">
+            <ui:VisualElement name="AttackEmber" class="hud-attack hud-attack-cooldown">
+                <ui:VisualElement class="hud-attack-icon" style="background-image: url(&quot;project://database/Assets/Art/Textures/Spritesheets/Fire_Spritesheet.png?fileID=1292222881&amp;guid=1aa717e9e8d7e4b08a7f22be42dd1089&amp;type=3#Fire_Spritesheet_26&quot;);" />
+                <ui:Label text="0" enable-rich-text="false" emoji-fallback-support="false" double-click-selects-word="false" triple-click-selects-line="false" display-tooltip-when-elided="false" focusable="false" />
+            </ui:VisualElement>
+            <ui:VisualElement name="AttackFireBlast" class="hud-attack hud-attack-cooldown">
+                <ui:VisualElement class="hud-attack-icon" style="background-image: url(&quot;project://database/Assets/Art/Textures/Spritesheets/Fire_Spritesheet.png?fileID=1292222881&amp;guid=1aa717e9e8d7e4b08a7f22be42dd1089&amp;type=3#Fire_Spritesheet_26&quot;);" />
+                <ui:Label text="0" enable-rich-text="false" emoji-fallback-support="false" double-click-selects-word="false" triple-click-selects-line="false" display-tooltip-when-elided="false" focusable="false" />
+            </ui:VisualElement>
+            <ui:VisualElement name="AttackFlamethrower" class="hud-attack hud-attack-cooldown">
+                <ui:VisualElement class="hud-attack-icon" style="background-image: url(&quot;project://database/Assets/Art/Textures/Spritesheets/Fire_Spritesheet.png?fileID=1292222881&amp;guid=1aa717e9e8d7e4b08a7f22be42dd1089&amp;type=3#Fire_Spritesheet_26&quot;);" />
+                <ui:Label text="0" enable-rich-text="false" emoji-fallback-support="false" double-click-selects-word="false" triple-click-selects-line="false" display-tooltip-when-elided="false" focusable="false" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
