@@ -5,7 +5,7 @@ namespace Code.Scripts.Entities.Enemies.Trainers
         Idle = 0,
         Patrol = 1,
         Attack = 2,
-        Death = 3,
-        Dead = 4
+        Search = 3,
+        Die = 4,
     }
 }

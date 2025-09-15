@@ -13,7 +13,6 @@ public abstract class AI<TEnum> : Entity where TEnum : Enum
     {
         base.Awake();
         CacheStateHandlers();
-        Debug.Log(_handlers);
     }
     
     protected virtual void FixedUpdate()

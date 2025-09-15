@@ -6,6 +6,8 @@ using UnityEngine.Serialization;
 
 public class PlayerEntity : Entity
 {
+    protected Camera _camera; 
+        
     [SerializeField] private HUDController hud;
     
     [CanBeNull] private Interactable _currentInteractable;
@@ -17,9 +19,12 @@ public class PlayerEntity : Entity
         return Camera.main;
     }
     
+    public Camera Camera => _camera;
+    
     void Start()
     {
         _attackPoint = gameObject.transform.Find("AttackPoint").gameObject;
+        _camera = GetCamera();
     }
 
     void Update()
@@ -90,7 +95,7 @@ public class PlayerEntity : Entity
 
     public override Vector3 GetAttackDirection()
     {
-        return GetCamera().transform.forward;
+        return Camera.transform.forward;
     }
 
     public void OnAttack(InputAction.CallbackContext context)
