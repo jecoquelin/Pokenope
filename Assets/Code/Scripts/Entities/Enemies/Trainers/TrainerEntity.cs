@@ -21,10 +21,7 @@ public class TrainerEntity : AI<TrainerStates>
     private static readonly int Attack = Animator.StringToHash("Attack");
     private static readonly int Search = Animator.StringToHash("Search");
 
-    [SerializeField] private GameObject head;
-    [SerializeField] private float viewDistance = 10f;
-    [SerializeField] private float viewAngle = 45f;
-    [SerializeField] private float viewHeight = 2f;
+    [SerializeField] private GameObject hand;
     
     [Header("Path Finding [IDLE]")]
     [Min(0f)] [Tooltip("In seconds")]
@@ -41,14 +38,16 @@ public class TrainerEntity : AI<TrainerStates>
     [SerializeField] private bool chooseRandomPoint = true;
     [Tooltip("The radius to patrol around if using Around mode")]
     [SerializeField] private float patrolRadius = 10f;
+    [Tooltip("The speed when patrolling")]
+    [SerializeField] private float patrolMaxSpeed = 1f;
     
     [Header("Path Finding [ATTACK")]
     [Tooltip("The distance at which the trainer will start attacking the target")]
     [Min(0f)] [SerializeField] private float attackDistance = 10f;
     [Tooltip("The distance at which the trainer will stop walking to the target")]
-    [Min(0f)] [SerializeField] private float attackStopDistance = 1f;
+    [Min(0f)] [SerializeField] private float attackStopDistance = 10f;
     [Tooltip("Attack cooldown in seconds")]
-    [Min(0f)] [SerializeField] private float attackCooldown = 1f;
+    [Min(0f)] [SerializeField] private float attackCooldown = 3f;
     [Tooltip("Attack pattern to use. 0 means the first attack, 1 the second, etc.")]
     [SerializeField] private int[] attackPattern = {0};
     
@@ -64,6 +63,7 @@ public class TrainerEntity : AI<TrainerStates>
     private bool _hasIdleState;
     private float _currentIdleWaitTime = 0f;
     private float _currentSearchWaitTime = 0f;
+    private int _currentAttackIndex = 0;
     private float _defaultStoppingDistance;
     private Vector3 _lastSeenPoint;
     protected NavMeshAgent Agent;
@@ -71,27 +71,38 @@ public class TrainerEntity : AI<TrainerStates>
     protected GameObject Body;
     protected GameObject Player;
     protected GameObject Target;
+    protected Entity TargetEntity;
+    protected CapsuleCollider Collider;
     
     private void Start()
     {
+        Agent = GetComponent<NavMeshAgent>();
+        
         _lifeTextMesh = lifeText.GetComponent<TextMeshProUGUI>();
         _hasIdleState = idleMaxTime > 0f && idleMaxTime >= idleMinTime;
         _defaultStoppingDistance = Agent.stoppingDistance;
         
-        Agent = GetComponent<NavMeshAgent>();
         Body = transform.Find("Body").gameObject;
         Animator = Body.GetComponent<Animator>();
-        Player = GameObject.Find("Player");
+        Player = GameObject.Find("Player/Camera Offset/Main Camera/PlayerObject");
+        Collider = GetComponent<CapsuleCollider>();
         
         SetState(TrainerStates.Idle);
     }
     
     protected override void FixedUpdate()
     {
+        if (IsDead()) return;
+        
         Animator.ResetTrigger(Attack);
 
-        if (CanSee(Player)) GoAttack(Player);
-        else if (IsState(TrainerStates.Attack)) GoSearch();
+        var isAttacking = IsState(TrainerStates.Attack);
+        if (CanSee(Player)) {
+            if (!isAttacking) 
+                GoAttack(Player);
+        }
+        else if (isAttacking) 
+            GoSearch();
         
         base.FixedUpdate();
         
@@ -101,7 +112,28 @@ public class TrainerEntity : AI<TrainerStates>
         Animator.SetFloat(Speed, Agent.velocity.magnitude);
     }
 
-    
+    public override Vector3 GetAttackStartPosition()
+    {
+        return hand.transform.position;
+    }
+
+    public override Vector3 GetAttackDirection()
+    {
+        var direction = (TargetEntity.GetHead().transform.position - hand.transform.position).normalized;
+        direction.y *= Random.Range(0.75f, 1.75f);
+        return direction.normalized;
+    }
+
+    protected override void OnDie()
+    {
+        Collider.enabled = false;
+        Agent.enabled = false;
+        Animator.enabled = false;
+        lifeText.SetActive(false);
+        
+        Destroy(gameObject, 5f);
+    }
+
 
     /*************/
     /*** Utils ***/
@@ -133,7 +165,6 @@ public class TrainerEntity : AI<TrainerStates>
                 return GetRandomAroundPoint();
             case TrainerPatrolModes.Points:
             {
-                ;
                 if (patrolPoints.Length == 0) return transform.position;
                 if (chooseRandomPoint) return GetRandomPoint();
 
@@ -168,6 +199,7 @@ public class TrainerEntity : AI<TrainerStates>
         SetState(TrainerStates.Patrol);
         Agent.SetDestination(GetNextPoint());
         Agent.stoppingDistance = _defaultStoppingDistance;
+        Agent.speed = Mathf.Min(patrolMaxSpeed, MoveSpeed);
         Animator.SetBool(Search, false);
     }
 
@@ -175,8 +207,10 @@ public class TrainerEntity : AI<TrainerStates>
     {
         Target = target;
         if (!Target) return;
+        TargetEntity = Target.GetComponent<Entity>();
         SetState(TrainerStates.Attack);
         Agent.stoppingDistance = attackStopDistance;
+        Agent.speed = MoveSpeed;
         Animator.SetBool(Search, false);
     }
     
@@ -184,7 +218,8 @@ public class TrainerEntity : AI<TrainerStates>
     {
         SetState(TrainerStates.Search);
         ChangeSearchWaitingTime();
-        Agent.stoppingDistance = _defaultStoppingDistance;
+        Agent.stoppingDistance = 0f;
+        Agent.speed = MoveSpeed;
         Agent.SetDestination(Target.transform.position);
     }
 
@@ -224,21 +259,34 @@ public class TrainerEntity : AI<TrainerStates>
     {
         Agent.SetDestination(Target.transform.position);
         
+        var direction = Target.transform.position - hand.transform.position;
+        var rotation = Quaternion.LookRotation(direction);
+        transform.rotation = Quaternion.Slerp(transform.rotation, rotation, Time.deltaTime * 10f);
+        
         if (Agent.velocity.magnitude >= 0.1) return;
         
         var t = GetStateTime();
-        var attackIndex = (int)(t / attackCooldown) % attackPattern.Length;
         Animator.SetTrigger(Attack);
-        AttackSystem.PerformAttack(attackPattern[attackIndex], this);
+    }
+    
+    public void OnAnimationThrowEnd()
+    {
+        AttackSystem.PerformAttack(attackPattern[_currentAttackIndex], this);
+        _currentAttackIndex = (_currentAttackIndex + 1) % attackPattern.Length;
+    }
+    
+    public void OnAnimationThrowStart()
+    {
+        print("thrown start");
     }
     
     [StateHandler((int)TrainerStates.Search)]
     protected virtual void OnSearch()
     {
-        if (Agent.velocity.magnitude == 0f)
-            Animator.SetBool(Search, true);
-        
         var t = GetStateTime();
+        
+        if (Agent.remainingDistance <= 0.1f)
+            Animator.SetBool(Search, true);
         
         if (t < _currentSearchWaitTime) return;
         GoIdle();

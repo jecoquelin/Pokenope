@@ -4,28 +4,28 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody), typeof(Collider))]
 public class Projectile : MonoBehaviour
 {
-    [SerializeField] private float damage = 10f;
-    [SerializeField] private float speed = 10f;
-    [SerializeField] private float lifeTime = 5f;
+    [SerializeField] protected float damage = 10f;
+    [SerializeField] protected float speed = 10f;
+    [SerializeField] protected float lifeTime = 5f;
     
-    private Entity _owner;
-    private Vector3 _direction;
+    protected Entity Owner;
+    protected Vector3 Direction;
     
-    private Rigidbody _rb;
+    protected Rigidbody Rb;
     
-    private void Awake()
+    protected void Awake()
     {
         Destroy(gameObject, lifeTime);
-        _rb = GetComponent<Rigidbody>();
+        Rb = GetComponent<Rigidbody>();
     }
 
-    private void OnOverlap(GameObject other)
+    protected virtual void OnOverlap(GameObject other)
     {
         var entity = other.GetComponent<Entity>();
 
         if (entity != null)
         {
-            if (entity == _owner) return;
+            if (entity == Owner) return;
             entity.TakeDamage(damage);
         }
             
@@ -33,25 +33,25 @@ public class Projectile : MonoBehaviour
         Destroy(gameObject);
     }
     
-    private void OnCollisionEnter(Collision other)
+    protected virtual void OnCollisionEnter(Collision other)
     {
         OnOverlap(other.gameObject);
     }
 
-    private void OnTriggerEnter(Collider other)
+    protected virtual void OnTriggerEnter(Collider other)
     {
         OnOverlap(other.gameObject);
     }
     
     public void SetOwner(Entity owner)
     {
-        _owner = owner;
+        Owner = owner;
     }
     
-    public void SetDirection(Vector3 direction)
+    public virtual void SetDirection(Vector3 direction)
     {
-        _direction = direction.normalized;
-        transform.rotation = Quaternion.LookRotation(_direction); 
-        _rb.linearVelocity = _direction * speed;
+        Direction = direction.normalized;
+        transform.rotation = Quaternion.LookRotation(Direction); 
+        Rb.linearVelocity = Direction * speed;
     }
 }

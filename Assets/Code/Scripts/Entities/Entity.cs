@@ -12,8 +12,8 @@ public abstract class Entity : MonoBehaviour
     
     [Header("View Settings")]
     [SerializeField] [CanBeNull] private GameObject head;
-    [SerializeField, Range(0f, 180f)] private float horizontalFov = 90f;
-    [SerializeField, Range(0f, 180f)] private float verticalFov = 60f;
+    [SerializeField, Range(0f, 180f)] private float horizontalFov = 130f;
+    [SerializeField, Range(0f, 180f)] private float verticalFov = 80f;
     [SerializeField] private float viewDistance = 30f;
     
     [Header("Components")]
@@ -69,51 +69,64 @@ public abstract class Entity : MonoBehaviour
         return transform.forward;
     }
 
-    protected virtual GameObject GetHead()
+    public virtual GameObject GetHead()
     {
         return head ?? gameObject;
     }
     
-    public bool CanSee(GameObject other)
+    public bool CanSee(GameObject otherObject)
     {
-        var cosH = Mathf.Cos(horizontalFov * 0.5f * Mathf.Deg2Rad);
-        var cosV = Mathf.Cos(verticalFov * 0.5f * Mathf.Deg2Rad);
-        var sqrViewDistance = viewDistance * viewDistance;
-
-        head = GetHead();
-        if (!head) return false;
-        
-        var pos = head.transform.position;
-
-        var otherHead = other.TryGetComponent<Entity>(out var entity)
+        var other = otherObject.TryGetComponent<Entity>(out var entity)
             ? entity.GetHead()
-            : other;
+            : otherObject;
+            
+        var me = GetHead();
+        var posMe = me.transform.position;
+        var posOther = other.transform.position;
         
-        var targetPos = otherHead.transform.position;
+        var toOther = posOther - posMe;
+        var dist = toOther.sqrMagnitude;
+        
+        if (dist > viewDistance) return false;
+        
+        toOther.Normalize();
+        
+        var meForward = me.transform.forward;
+        var meUp = me.transform.up;
+        
+        var rightMe = Vector3.Cross(meForward, meUp).normalized;
+        var upLocal = Vector3.Cross(rightMe, meForward).normalized;
+        
+        var vForward = Vector3.Dot(toOther, meForward);
+        var vRight = Vector3.Dot(toOther, rightMe);
+        var vUp = Vector3.Dot(toOther, upLocal);
+        
+        var angleH = Mathf.Atan2(vRight, vForward) * Mathf.Rad2Deg;
+        var angleV = Mathf.Atan2(vUp, vForward) * Mathf.Rad2Deg;
+        
+        // === DEBUG VISUEL ===
+        // Centre du cône
+        Debug.DrawRay(posMe, meForward * viewDistance, Color.green);
 
-        var toTarget = targetPos - pos;
-        var sqrDistance = toTarget.sqrMagnitude;
-        if (sqrDistance > sqrViewDistance) return false;
+        // Limites horizontales
+        var rotRight = Quaternion.AngleAxis(horizontalFov * 0.5f, meUp);
+        var rotLeft = Quaternion.AngleAxis(-horizontalFov * 0.5f, meUp);
+        Debug.DrawRay(posMe, rotRight * meForward * viewDistance, Color.yellow);
+        Debug.DrawRay(posMe, rotLeft * meForward * viewDistance, Color.yellow);
 
-        var dir = toTarget.normalized;
+        // Limites verticales
+        var rotUp = Quaternion.AngleAxis(verticalFov * 0.5f, rightMe);
+        var rotDown = Quaternion.AngleAxis(-verticalFov * 0.5f, rightMe);
+        Debug.DrawRay(posMe, rotUp * meForward * viewDistance, Color.cyan);
+        Debug.DrawRay(posMe, rotDown * meForward * viewDistance, Color.cyan);
+        
+        if (Mathf.Abs(angleH) > horizontalFov * 0.5f || Mathf.Abs(angleV) > verticalFov * 0.5f)
+            return false;
 
-        var forwardXZ = head.transform.forward;
-        forwardXZ.y = 0f;
-        forwardXZ.Normalize();
-
-        var dirXZ = dir;
-        dirXZ.y = 0f;
-        dirXZ.Normalize();
-
-        var dotH = Vector3.Dot(forwardXZ, dirXZ);
-        if (dotH < cosH) return false;
-
-        var dotV = Vector3.Dot(head.transform.forward, dir);
-        if (dotV < cosV) return false;
-
-        if (Physics.Raycast(pos, dir, out var hit, Mathf.Sqrt(sqrDistance)))
-            return hit.collider.gameObject == other;
-
-        return false;
+        Debug.DrawRay(posMe, toOther * viewDistance, Color.red);
+        if (!Physics.Raycast(posMe, toOther, out var hit, viewDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+            return false;
+        
+        return hit.collider.gameObject == other;
     }
 }
