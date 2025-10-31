@@ -1,5 +1,6 @@
 using System;
 using JetBrains.Annotations;
+using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
@@ -7,10 +8,19 @@ using UnityEngine.Serialization;
 public class PlayerEntity : Entity
 {
     [SerializeField] private HUDController hud;
-    
+
     [CanBeNull] private Interactable _currentInteractable;
 
     private GameObject _attackPoint;
+
+    private bool hidden;
+    public bool Hidden
+    {
+        get => hidden;
+        set => hidden = value;
+    }
+
+    public XROrigin xrOrigin;
     
     public static Camera GetCamera()
     {
@@ -26,6 +36,12 @@ public class PlayerEntity : Entity
     {
         
     }
+
+    public void SetPosition(Vector3 newPos)
+    {
+        xrOrigin.transform.position = newPos;
+    }
+
 
     private void FixedUpdate()
     {
