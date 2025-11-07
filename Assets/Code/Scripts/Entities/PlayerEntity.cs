@@ -7,12 +7,17 @@ using UnityEngine.Serialization;
 public class PlayerEntity : Entity
 {
     protected Camera _camera; 
-        
+
     [SerializeField] private HUDController hud;
+    [SerializeField] private AttackSystem attackSystem;
     
     [CanBeNull] private Interactable _currentInteractable;
 
     private GameObject _attackPoint;
+    private PlayerInput _inputs;
+    
+    [SerializeField] private Transform leftHandTransform; 
+    [SerializeField] private Transform rightHandTransform;
     
     public static Camera GetCamera()
     {
@@ -20,10 +25,35 @@ public class PlayerEntity : Entity
     }
     
     public Camera Camera => _camera;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        
+    }
+    
+    void OnEnable()
+    {
+        _inputs = new PlayerInput();
+        
+        _inputs.Attack.Primary.performed += OnAttackPrimary;
+        _inputs.Attack.Secondary.performed += OnAttackSecondary;
+        _inputs.Attack.Special.performed += OnAttackSpecial;
+        
+        _inputs.Attack.Enable();
+    }
+    
+    void OnDisable()
+    {
+        _inputs.Attack.Primary.performed -= OnAttackPrimary;
+        _inputs.Attack.Secondary.performed -= OnAttackSecondary;
+        _inputs.Attack.Special.performed -= OnAttackSpecial;
+        
+        _inputs.Attack.Disable();
+    }
     
     void Start()
     {
-        _attackPoint = gameObject.transform.Find("AttackPoint").gameObject;
         _camera = GetCamera();
     }
 
@@ -34,7 +64,7 @@ public class PlayerEntity : Entity
 
     private void FixedUpdate()
     {
-        hud.UpdateAttacks(AttackSystem);
+        hud.UpdateAttacks(attackSystem);
     }
 
     /// <summary>
@@ -90,7 +120,8 @@ public class PlayerEntity : Entity
 
     public override Vector3 GetAttackStartPosition()
     {
-        return _attackPoint.transform.position;
+        return Camera.transform.position;
+        // return _attackPoint.transform.position;
     }
 
     public override Vector3 GetAttackDirection()
@@ -98,21 +129,18 @@ public class PlayerEntity : Entity
         return Camera.transform.forward;
     }
 
-    public void OnAttack(InputAction.CallbackContext context)
+    public void OnAttackPrimary(InputAction.CallbackContext context)
     {
-        if (!context.canceled) return;
-        AttackSystem.PerformAttack(0, this);
+        attackSystem.PerformAttack(0, this);
     }
     
-    public void OnSecondaryAttack(InputAction.CallbackContext context)
+    public void OnAttackSecondary(InputAction.CallbackContext context)
     {
-        if (!context.canceled) return;
-        AttackSystem.PerformAttack(1, this);
+        attackSystem.PerformAttack(1, this);
     }
     
-    public void OnSpecialAttack(InputAction.CallbackContext context)
+    public void OnAttackSpecial(InputAction.CallbackContext context)
     {
-        if (!context.canceled) return;
-        AttackSystem.PerformAttack(2, this);
+        attackSystem.PerformAttack(2, this);
     }
 }

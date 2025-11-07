@@ -84,7 +84,7 @@ public class TrainerEntity : AI<TrainerStates>
         
         Body = transform.Find("Body").gameObject;
         Animator = Body.GetComponent<Animator>();
-        Player = GameObject.Find("Player/Camera Offset/Main Camera/PlayerObject");
+        Player = GameObject.FindWithTag("Player");
         Collider = GetComponent<CapsuleCollider>();
         
         SetState(TrainerStates.Idle);
