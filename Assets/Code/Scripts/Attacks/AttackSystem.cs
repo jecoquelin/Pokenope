@@ -10,7 +10,7 @@ public class AttackSystem : MonoBehaviour
         return index >= 0 && index < attackEntries.Length;
     }
     
-    public bool PerformAttack(int index, Entity from)
+    public bool PerformAttack(int index, Entity from, [CanBeNull] Transform fromPoint = null)
     {
         if (!IsValidIndex(index))
             return false;
