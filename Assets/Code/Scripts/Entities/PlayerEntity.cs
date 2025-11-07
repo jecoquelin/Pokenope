@@ -39,6 +39,7 @@ public class PlayerEntity : Entity
         _inputs.Attack.Primary.performed += OnAttackPrimary;
         _inputs.Attack.Secondary.performed += OnAttackSecondary;
         _inputs.Attack.Special.performed += OnAttackSpecial;
+        _inputs.Attack.Interact.performed += OnInteract;
         
         _inputs.Attack.Enable();
     }
@@ -48,6 +49,7 @@ public class PlayerEntity : Entity
         _inputs.Attack.Primary.performed -= OnAttackPrimary;
         _inputs.Attack.Secondary.performed -= OnAttackSecondary;
         _inputs.Attack.Special.performed -= OnAttackSpecial;
+        _inputs.Attack.Interact.performed -= OnInteract;
         
         _inputs.Attack.Disable();
     }
@@ -113,7 +115,7 @@ public class PlayerEntity : Entity
 
     public void OnInteract(InputAction.CallbackContext context)
     {
-        if (!context.canceled) return;
+        print("Interact pressed");
         if (_currentInteractable == null) return;
         _currentInteractable.Interact(this);
     }
