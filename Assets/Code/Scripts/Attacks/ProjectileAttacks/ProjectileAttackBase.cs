@@ -15,10 +15,5 @@ public class ProjectileAttackBase : AttackBase
         var projectileComponent = projectile.GetComponent<Projectile>();
         projectileComponent.SetOwner(attacker);
         projectileComponent.SetDirection(direction);
-        
-        // Throw the projectile in the specified direction
-        // var rigidbody = projectile.GetComponent<Rigidbody>();
-        // rigidbody.linearVelocity = direction * 50f;
-         
     }
 }
