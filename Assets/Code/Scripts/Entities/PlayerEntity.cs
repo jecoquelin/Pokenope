@@ -155,12 +155,12 @@ public class PlayerEntity : Entity
 
     public void OnAttackPrimary(InputAction.CallbackContext context)
     {
-        attackSystem.PerformAttack(0, this);
+        attackSystem.PerformAttack(0, this, rightHandTransform);
     }
     
     public void OnAttackSecondary(InputAction.CallbackContext context)
     {
-        attackSystem.PerformAttack(1, this);
+        attackSystem.PerformAttack(1, this, leftHandTransform);
     }
     
     public void OnAttackSpecial(InputAction.CallbackContext context)
