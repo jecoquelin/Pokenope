@@ -26,7 +26,7 @@ public class Hideout : Interactable
             Debug.Log("Le joueur entre dans la cachette");
             player.Hidden = true;
             followScript.height = 0.1f;
-            player.SetPosition(new Vector3(transform.position.x, 0.1f, transform.position.z));
+            player.SetPosition(new Vector3(transform.position.x, -1.2f, transform.position.z));
         }
     }
 }

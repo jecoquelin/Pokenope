@@ -9,8 +9,7 @@ public class FollowPlayerAround : MonoBehaviour
     [Header("L'object à afficher")]
     public GameObject objectToShow;
 
-    [Header("La caméra")]
-    public Transform cameraOfPlayer;
+    private Transform cameraOfPlayer;
 
     [Header("Distance du centre l'object sur lequel le script est appliqué")]
     public float radius = 0.7f;
@@ -28,6 +27,7 @@ public class FollowPlayerAround : MonoBehaviour
     void Awake()
     {
         SetGameObjectVisible(false, true);
+        Debug.Log($"Awake called on {name}");
         _object = transform;
         if (!cameraOfPlayer)
         {
@@ -36,7 +36,7 @@ public class FollowPlayerAround : MonoBehaviour
     }
     void OnTriggerEnter(Collider other)
     {
-        SetGameObjectVisible(true);
+        if (!isActiveAndEnabled) return;
         if (other.CompareTag("Player"))
         {
             SetGameObjectVisible(true);
@@ -45,7 +45,7 @@ public class FollowPlayerAround : MonoBehaviour
 
     void OnTriggerExit(Collider other)
     {
-        SetGameObjectVisible(false);
+        if (!isActiveAndEnabled) return;
         if (other.CompareTag("Player"))
         {
             SetGameObjectVisible(false);

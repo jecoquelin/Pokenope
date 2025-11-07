@@ -84,7 +84,7 @@ public class PlayerEntity : Entity
 
     public void SetPosition(Vector3 newPos)
     {
-        xrOrigin.transform.position = newPos;
+        transform.position = newPos;
     }
 
 
