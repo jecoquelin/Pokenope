@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using UnityEngine;
 
 public class AttackSystem : MonoBehaviour
@@ -9,7 +10,7 @@ public class AttackSystem : MonoBehaviour
         return index >= 0 && index < attackEntries.Length;
     }
     
-    public bool PerformAttack(int index, Entity from)
+    public bool PerformAttack(int index, Entity from, [CanBeNull] Transform fromPoint = null)
     {
         if (!IsValidIndex(index))
             return false;
@@ -20,7 +21,7 @@ public class AttackSystem : MonoBehaviour
         if (attackEntry.lastAttackTime > 0 && Time.time < attackEntry.lastAttackTime + attackEntry.cooldown)
             return false;
         
-        attack.Execute(from);
+        attack.Execute(from, fromPoint);
         
         attackEntry.lastAttackTime = Time.time;
         

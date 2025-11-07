@@ -1785,7 +1785,7 @@ MonoBehaviour:
       m_Name: Manipulation
       m_Type: 0
       m_ExpectedControlType: Vector2
-      m_Id: 69d39cbf-5d9e-4dcd-8b72-e46f1e0b3c46
+      m_Id: f6af256b-d325-4ba6-acdd-0dc773be07cc
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -3131,7 +3131,7 @@ MonoBehaviour:
       m_Name: Manipulation
       m_Type: 0
       m_ExpectedControlType: Vector2
-      m_Id: 346d20fe-fb43-4eeb-8b86-be37df8c2093
+      m_Id: 19c7ef09-eea0-47ef-8200-6ee176c6a4ff
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []

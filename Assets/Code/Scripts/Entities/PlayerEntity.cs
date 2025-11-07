@@ -6,39 +6,67 @@ using UnityEngine.Serialization;
 
 public class PlayerEntity : Entity
 {
+    protected Camera _camera; 
+
     [SerializeField] private HUDController hud;
+    [SerializeField] private AttackSystem attackSystem;
     
     [CanBeNull] private Interactable _currentInteractable;
 
-    // [SerializeField] private float speed = 5f;
-
-    // private CharacterController controller;
     private GameObject _attackPoint;
+    private PlayerInput _inputs;
+    
+    [SerializeField] private Transform leftHandTransform; 
+    [SerializeField] private Transform rightHandTransform;
     
     public static Camera GetCamera()
     {
         return Camera.main;
     }
     
+    public Camera Camera => _camera;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        
+    }
+    
+    void OnEnable()
+    {
+        _inputs = new PlayerInput();
+        
+        _inputs.Attack.Primary.performed += OnAttackPrimary;
+        _inputs.Attack.Secondary.performed += OnAttackSecondary;
+        _inputs.Attack.Special.performed += OnAttackSpecial;
+        _inputs.Attack.Interact.performed += OnInteract;
+        
+        _inputs.Attack.Enable();
+    }
+    
+    void OnDisable()
+    {
+        _inputs.Attack.Primary.performed -= OnAttackPrimary;
+        _inputs.Attack.Secondary.performed -= OnAttackSecondary;
+        _inputs.Attack.Special.performed -= OnAttackSpecial;
+        _inputs.Attack.Interact.performed -= OnInteract;
+        
+        _inputs.Attack.Disable();
+    }
+    
     void Start()
     {
-        _attackPoint = gameObject.transform.Find("AttackPoint").gameObject;
-        // controller = GetComponent<CharacterController>();
+        _camera = GetCamera();
     }
 
     void Update()
     {
-        // float x = Input.GetAxis("Horizontal"); // Q/D
-        // float z = Input.GetAxis("Vertical");   // Z/S
-
-        // Vector3 move = transform.right * x + transform.forward * z;
-        // controller.Move(move * speed * Time.deltaTime);
         
     }
 
     private void FixedUpdate()
     {
-        hud.UpdateAttacks(AttackSystem);
+        hud.UpdateAttacks(attackSystem);
     }
 
     /// <summary>
@@ -87,36 +115,34 @@ public class PlayerEntity : Entity
 
     public void OnInteract(InputAction.CallbackContext context)
     {
-        if (!context.canceled) return;
+        print("Interact pressed");
         if (_currentInteractable == null) return;
         _currentInteractable.Interact(this);
     }
 
     public override Vector3 GetAttackStartPosition()
     {
-        return _attackPoint.transform.position;
+        return Camera.transform.position;
+        // return _attackPoint.transform.position;
     }
 
     public override Vector3 GetAttackDirection()
     {
-        return GetCamera().transform.forward;
+        return Camera.transform.forward;
     }
 
-    public void OnAttack(InputAction.CallbackContext context)
+    public void OnAttackPrimary(InputAction.CallbackContext context)
     {
-        if (!context.canceled) return;
-        AttackSystem.PerformAttack(0, this);
+        attackSystem.PerformAttack(0, this, rightHandTransform);
     }
     
-    public void OnSecondaryAttack(InputAction.CallbackContext context)
+    public void OnAttackSecondary(InputAction.CallbackContext context)
     {
-        if (!context.canceled) return;
-        AttackSystem.PerformAttack(1, this);
+        attackSystem.PerformAttack(1, this, leftHandTransform);
     }
     
-    public void OnSpecialAttack(InputAction.CallbackContext context)
+    public void OnAttackSpecial(InputAction.CallbackContext context)
     {
-        if (!context.canceled) return;
-        AttackSystem.PerformAttack(2, this);
+        attackSystem.PerformAttack(2, this);
     }
 }
