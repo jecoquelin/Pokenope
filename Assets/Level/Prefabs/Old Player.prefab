@@ -805,7 +805,7 @@ GameObject:
   - component: {fileID: 2139100208912857191}
   - component: {fileID: 4808518364297663163}
   m_Layer: 0
-  m_Name: Player
+  m_Name: Old Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

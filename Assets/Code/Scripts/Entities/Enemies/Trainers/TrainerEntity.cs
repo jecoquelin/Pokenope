@@ -97,6 +97,7 @@ public class TrainerEntity : AI<TrainerStates>
         Animator.ResetTrigger(Attack);
 
         var isAttacking = IsState(TrainerStates.Attack);
+        print(CanSee(Player));
         if (CanSee(Player)) {
             if (!isAttacking) 
                 GoAttack(Player);
