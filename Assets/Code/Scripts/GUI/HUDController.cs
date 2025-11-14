@@ -11,12 +11,16 @@ public class HUDController : MonoBehaviour
     private VisualElement[] _attacks;
     private int _attackCount;
     
+    private ProgressBar _healthBar;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         _root = hudDocument.rootVisualElement;
         _attacks = _root.Q<VisualElement>("Attacks").Children().ToArray();
         _attackCount = _attacks.Length;
+        
+        _healthBar = _root.Q<ProgressBar>("HealthBar");
     }
 
     // Update is called once per frame
@@ -40,5 +44,10 @@ public class HUDController : MonoBehaviour
     {
         for (var i = 0; i < _attackCount; i++)
             SetAttackCooldown(i, attackSystem.GetRemainingCooldown(i));
+    }
+    
+    public void UpdateHealth(float health)
+    {
+        _healthBar.value = health;
     }
 }

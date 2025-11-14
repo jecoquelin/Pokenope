@@ -91,6 +91,7 @@ public class PlayerEntity : Entity
     private void FixedUpdate()
     {
         hud.UpdateAttacks(attackSystem);
+        hud.UpdateHealth(health);
     }
 
     /// <summary>
