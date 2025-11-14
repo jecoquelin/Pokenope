@@ -6,6 +6,7 @@ using UnityEngine;
 public class Altar : Interactable
 {
     private FollowPlayerAround followScript;
+    private GameObject lifeRockStand;
 
     [Header("Pierre de vie")]
     public GameObject lifeRock;
@@ -13,12 +14,19 @@ public class Altar : Interactable
     [Header("Main du player")]
     public GameObject playerHand;
 
-    [Header("Stand de la pierre de vie")]
-    public GameObject lifeRockStand;
-
     void Start()
     {
         followScript = GetComponent<FollowPlayerAround>();
+
+        if (lifeRockStand == null)
+        {
+            GameObject found = transform.Find("LifeRockStand").gameObject;
+            if (found != null) {
+                lifeRockStand = found;
+            } else {
+                Debug.LogWarning("LifeRockStand introuvable !");
+            }
+        }
     }
 
     public override void Interact(Entity entity)
@@ -28,25 +36,19 @@ public class Altar : Interactable
 
         if (rockIsOnThisAltar)
         {
-            // La pierre est sur CE même autel → on la récupère
             PickUpRock();
         }
         else if (rockIsInHand)
         {
-            // La pierre est dans la main du joueur → on la pose sur CET autel
             PlaceRockBack();
         }
         else
         {
-            // La pierre est ailleurs → on ne peut rien faire
             Debug.Log("La pierre n'est pas ici et le joueur ne l'a pas.");
         }
-
-        // UpdateFollowState();
     }
 
     public void PickUpRock()
-    // TODO au premier pick up c'est pas animé
     {
         StopAllCoroutines();
 
@@ -101,14 +103,11 @@ public class Altar : Interactable
             yield return null;
         }
 
-        // À la fin → on fixe le parent
         lifeRock.transform.SetParent(target);
         lifeRock.transform.SetLocalPositionAndRotation(offset, Quaternion.identity);
         onComplete?.Invoke();
 
         UpdateFollowState();
     }
-
 }
-
 
