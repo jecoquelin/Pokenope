@@ -1,3 +1,4 @@
+using System;
 using JetBrains.Annotations;
 using UnityEngine;
 
@@ -38,6 +39,15 @@ public abstract class Entity : MonoBehaviour
         
         if (IsDead())
             OnDie();
+
+        return true;
+    }
+
+    public virtual bool Heal(float amount, [CanBeNull] Entity healer = null)
+    {
+        if (IsDead()) return false;
+        
+        health = Math.Min(maxHealth, health+amount);
 
         return true;
     }

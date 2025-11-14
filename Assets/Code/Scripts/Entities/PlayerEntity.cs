@@ -1,5 +1,6 @@
 using System;
 using JetBrains.Annotations;
+using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
@@ -10,10 +11,22 @@ public class PlayerEntity : Entity
 
     [SerializeField] private HUDController hud;
     [SerializeField] private AttackSystem attackSystem;
-    
+
     [CanBeNull] private Interactable _currentInteractable;
 
+    // [SerializeField] private float speed = 5f;
+
+    // private CharacterController controller;
     private GameObject _attackPoint;
+
+    private bool hidden;
+    public bool Hidden
+    {
+        get => hidden;
+        set => hidden = value;
+    }
+
+    public XROrigin xrOrigin;
     private PlayerInput _inputs;
     
     [SerializeField] private Transform leftHandTransform; 
@@ -61,8 +74,19 @@ public class PlayerEntity : Entity
 
     void Update()
     {
+        // float x = Input.GetAxis("Horizontal"); // Q/D
+        // float z = Input.GetAxis("Vertical");   // Z/S
+
+        // Vector3 move = transform.right * x + transform.forward * z;
+        // controller.Move(move * speed * Time.deltaTime);
         
     }
+
+    public void SetPosition(Vector3 newPos)
+    {
+        transform.position = newPos;
+    }
+
 
     private void FixedUpdate()
     {
@@ -87,8 +111,6 @@ public class PlayerEntity : Entity
         // Custom death behavior for player
         Debug.Log("Player has died!");
     }
-
-    
     
     public void SetCurrentInteractable([CanBeNull] Interactable interactable = null)
     {
@@ -100,17 +122,19 @@ public class PlayerEntity : Entity
     {
         var interactable = other.GetComponent<Interactable>();
         if (interactable == null) return;
-        
+
         SetCurrentInteractable(interactable);
+        interactable.OnEnterArea(this);
     }
-    
+
     private void OnTriggerExit(Collider other)
     {
         var interactable = other.GetComponent<Interactable>();
         if (interactable == null) return;
-        
+
         if (_currentInteractable == interactable)
             SetCurrentInteractable();
+            interactable.OnExitArea(this);
     }
 
     public void OnInteract(InputAction.CallbackContext context)

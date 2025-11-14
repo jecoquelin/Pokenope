@@ -6142,6 +6142,7 @@ GameObject:
   - component: {fileID: 8182320999940745280}
   - component: {fileID: 5133918297511322688}
   - component: {fileID: 661899042573225175}
+  - component: {fileID: 1904730106667013452}
   m_Layer: 0
   m_Name: PlayerObject
   m_TagString: Player
@@ -6179,7 +6180,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   health: 100
   maxHealth: 100
-  moveSpeed: 5
+  moveSpeed: 5e+10
   invincible: 0
   head: {fileID: 0}
   horizontalFov: 130
@@ -6348,7 +6349,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 5
+  m_Radius: 1
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!54 &2204187288368059114
 Rigidbody:
