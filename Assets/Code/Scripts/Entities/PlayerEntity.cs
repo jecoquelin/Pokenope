@@ -115,7 +115,6 @@ public class PlayerEntity : Entity
 
     public void OnInteract(InputAction.CallbackContext context)
     {
-        print("Interact pressed");
         if (_currentInteractable == null) return;
         _currentInteractable.Interact(this);
     }

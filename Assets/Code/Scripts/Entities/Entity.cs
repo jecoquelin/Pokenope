@@ -74,27 +74,20 @@ public abstract class Entity : MonoBehaviour
         return head ?? gameObject;
     }
     
-    public bool CanSee(GameObject otherObject)
+    public bool CanSee(GameObject other)
     {
-        var other = otherObject.TryGetComponent<Entity>(out var entity)
+        var otherHead = other.TryGetComponent<Entity>(out var entity)
             ? entity.GetHead()
-            : otherObject;
+            : other;
         
-        print("Checking visibility to " + other.name);
-        print("Other position: " + other.transform.position);
-            
         var me = GetHead();
         var posMe = me.transform.position;
-        var posOther = other.transform.position;
+        var posOther = otherHead.transform.position;
         
         var toOther = posOther - posMe;
         var dist = toOther.sqrMagnitude;
         
-        print("Distance squared: " + dist + ", View distance squared: " + viewDistance);
-        
         if (dist > viewDistance) return false;
-        
-        print("Within view distance");
         
         toOther.Normalize();
         
@@ -127,18 +120,12 @@ public abstract class Entity : MonoBehaviour
         Debug.DrawRay(posMe, rotUp * meForward * viewDistance, Color.cyan);
         Debug.DrawRay(posMe, rotDown * meForward * viewDistance, Color.cyan);
         
-        print("Angle H: " + angleH + ", Angle V: " + angleV);
-        
         if (Mathf.Abs(angleH) > horizontalFov * 0.5f || Mathf.Abs(angleV) > verticalFov * 0.5f)
             return false;
         
-        print("Within FOV");
-
         Debug.DrawRay(posMe, toOther * viewDistance, Color.red);
         if (!Physics.Raycast(posMe, toOther, out var hit, viewDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
             return false;
-        
-        print("Raycast hit: " + hit.collider.gameObject.name);
         
         return hit.collider.gameObject == other;
     }

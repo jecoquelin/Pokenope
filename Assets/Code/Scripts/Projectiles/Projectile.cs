@@ -28,7 +28,6 @@ public class Projectile : MonoBehaviour
             if (entity == Owner) return;
             entity.TakeDamage(damage);
         }
-            
 
         Destroy(gameObject);
     }

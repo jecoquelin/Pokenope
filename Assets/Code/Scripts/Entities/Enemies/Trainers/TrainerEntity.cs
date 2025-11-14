@@ -85,6 +85,7 @@ public class TrainerEntity : AI<TrainerStates>
         Body = transform.Find("Body").gameObject;
         Animator = Body.GetComponent<Animator>();
         Player = GameObject.FindWithTag("Player");
+        print(Player.name);
         Collider = GetComponent<CapsuleCollider>();
         
         SetState(TrainerStates.Idle);
@@ -97,9 +98,8 @@ public class TrainerEntity : AI<TrainerStates>
         Animator.ResetTrigger(Attack);
 
         var isAttacking = IsState(TrainerStates.Attack);
-        print(CanSee(Player));
         if (CanSee(Player)) {
-            if (!isAttacking) 
+            if (!isAttacking)
                 GoAttack(Player);
         }
         else if (isAttacking) 
