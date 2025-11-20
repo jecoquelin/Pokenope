@@ -684,7 +684,6 @@ GameObject:
   - component: {fileID: 2337076996963667446}
   - component: {fileID: 2073685414193457363}
   - component: {fileID: 6007230446170556930}
-  - component: {fileID: 3617682704668721964}
   m_Layer: 6
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -921,12 +920,12 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1767192433}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cd01687415a924942b61f9ff78ed8b16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  hudDocument: {fileID: 0}
+  hudDocument: {fileID: 6007230446170556930}
 --- !u!114 &6007230446170556930
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -946,19 +945,6 @@ MonoBehaviour:
   m_WorldSpaceSizeMode: 1
   m_WorldSpaceWidth: 1920
   m_WorldSpaceHeight: 1080
---- !u!114 &3617682704668721964
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1767192433}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd01687415a924942b61f9ff78ed8b16, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hudDocument: {fileID: 0}
 --- !u!1 &58445280694286476
 GameObject:
   m_ObjectHideFlags: 0
@@ -2207,11 +2193,12 @@ MonoBehaviour:
   verticalFov: 80
   viewDistance: 30
   mouth: {fileID: 1018313102893268712}
-  hud: {fileID: 0}
+  hud: {fileID: 2073685414193457363}
   attackSystem: {fileID: 7869178728124268439}
   xrOrigin: {fileID: 0}
   leftHandTransform: {fileID: 8022141474358935409}
   rightHandTransform: {fileID: 5668689709192895336}
+  gameOverManager: {fileID: 3347099349278539489}
 --- !u!114 &7869178728124268439
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11243,11 +11230,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: GameOverScreen
       objectReference: {fileID: 0}
+    - target: {fileID: 2987754592904357102, guid: c2810ed2f7cccdf8287999b05ff23055, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 1767192439}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c2810ed2f7cccdf8287999b05ff23055, type: 3}
+--- !u!114 &3347099349278539489 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8469447244733892198, guid: c2810ed2f7cccdf8287999b05ff23055, type: 3}
+  m_PrefabInstance: {fileID: 6627834629207783559}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdf06e2ce2dc23643911e90d163093ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &6690646839531428091 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 514324741631910012, guid: c2810ed2f7cccdf8287999b05ff23055, type: 3}
