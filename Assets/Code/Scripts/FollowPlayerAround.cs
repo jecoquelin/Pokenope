@@ -1,5 +1,4 @@
 using TMPro;
-using UnityEditor.Rendering;
 using UnityEngine;
 
 // Permet d'afficher un gameobject autour d'un object en fonction de la position d'une caméra
