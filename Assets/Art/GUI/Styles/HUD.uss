@@ -55,7 +55,7 @@
     
     border-radius: 50%;
     border-color: rgba(0, 0, 0, 0.5);
-    border-width: 3px;
+    border-width: 0;
     
     font-size: 20px;
     -unity-text-align: middle-center;
@@ -115,6 +115,7 @@
 #Health .unity-progress-bar__progress {
     background-color: #ed472a;
     border-radius: 10px;
+    transition: all 0.5s ease;
 }
 
 #Health .unity-progress-bar__title-container {

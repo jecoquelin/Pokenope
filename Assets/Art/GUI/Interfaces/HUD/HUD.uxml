@@ -1,16 +1,16 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <ui:VisualElement name="Layers" class="hud-layers" style="flex-grow: 1;">
         <ui:VisualElement name="Attacks" class="hud-section hud-corner-br">
-            <ui:VisualElement name="AttackEmber" class="hud-attack hud-attack-cooldown">
-                <ui:VisualElement class="hud-attack-icon" style="background-image: url(&quot;project://database/Assets/Art/Textures/Spritesheets/Fire_Spritesheet.png?fileID=1292222881&amp;guid=1aa717e9e8d7e4b08a7f22be42dd1089&amp;type=3#Fire_Spritesheet_26&quot;);" />
-                <ui:Label text="0" enable-rich-text="false" emoji-fallback-support="false" double-click-selects-word="false" triple-click-selects-line="false" display-tooltip-when-elided="false" focusable="false" name="Label" />
+            <ui:VisualElement name="AttackEmber" class="hud-attack hud-attack-cooldown" style="padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; margin-top: 10px; margin-right: 10px; margin-bottom: 10px; margin-left: 10px; border-top-left-radius: 0%; border-top-right-radius: 0%; border-bottom-right-radius: 0%; border-bottom-left-radius: 0%; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; border-left-color: rgba(0, 0, 0, 0); border-right-color: rgba(0, 0, 0, 0); border-top-color: rgba(0, 0, 0, 0); border-bottom-color: rgba(0, 0, 0, 0);">
+                <ui:VisualElement class="hud-attack-icon" style="background-image: url(&quot;project://database/Assets/Art/Textures/ember%201.png?fileID=21300000&amp;guid=49aab0727680d4e9d9465db2d3a0438c&amp;type=3#ember 1&quot;); height: 59px; width: 69px;" />
+                <ui:Label text="0" enable-rich-text="false" emoji-fallback-support="false" double-click-selects-word="false" triple-click-selects-line="false" display-tooltip-when-elided="false" focusable="false" name="Label" style="top: 0; left: 0;" />
             </ui:VisualElement>
-            <ui:VisualElement name="AttackFireBlast" class="hud-attack hud-attack-cooldown">
-                <ui:VisualElement class="hud-attack-icon" style="background-image: url(&quot;project://database/Assets/Art/Textures/Spritesheets/Fire_Spritesheet.png?fileID=1292222881&amp;guid=1aa717e9e8d7e4b08a7f22be42dd1089&amp;type=3#Fire_Spritesheet_26&quot;);" />
+            <ui:VisualElement name="AttackFireBlast" class="hud-attack hud-attack-cooldown" style="margin-top: 10px; margin-right: 10px; margin-bottom: 10px; margin-left: 10px; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;">
+                <ui:VisualElement class="hud-attack-icon" style="background-image: url(&quot;project://database/Assets/Art/Textures/FireBlast.png?fileID=21300000&amp;guid=a7a0b743f5dce4af8b1f319174e0ff52&amp;type=3#FireBlast&quot;);" />
                 <ui:Label text="0" enable-rich-text="false" emoji-fallback-support="false" double-click-selects-word="false" triple-click-selects-line="false" display-tooltip-when-elided="false" focusable="false" />
             </ui:VisualElement>
-            <ui:VisualElement name="AttackFlamethrower" class="hud-attack hud-attack-cooldown">
-                <ui:VisualElement class="hud-attack-icon" style="background-image: url(&quot;project://database/Assets/Art/Textures/Spritesheets/Fire_Spritesheet.png?fileID=1292222881&amp;guid=1aa717e9e8d7e4b08a7f22be42dd1089&amp;type=3#Fire_Spritesheet_26&quot;);" />
+            <ui:VisualElement name="AttackFlamethrower" class="hud-attack hud-attack-cooldown" style="margin-top: 10px; margin-right: 10px; margin-bottom: 10px; margin-left: 10px; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;">
+                <ui:VisualElement class="hud-attack-icon" style="background-image: url(&quot;project://database/Assets/Art/Textures/flamethrower.png?fileID=21300000&amp;guid=81ee9d9661aac4361982035f195f6f3a&amp;type=3#flamethrower&quot;);" />
                 <ui:Label text="0" enable-rich-text="false" emoji-fallback-support="false" double-click-selects-word="false" triple-click-selects-line="false" display-tooltip-when-elided="false" focusable="false" />
             </ui:VisualElement>
         </ui:VisualElement>
