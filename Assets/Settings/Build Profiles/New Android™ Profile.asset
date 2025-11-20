@@ -23,9 +23,9 @@ MonoBehaviour:
   - m_enabled: 0
     m_path: Assets/Level/Scenes/SampleScene.unity
   - m_enabled: 0
-    m_path: Assets/Level/Scenes/MainMenu.unity
-  - m_enabled: 1
     m_path: Assets/Level/Scenes/AbandonnedHouse/AbandonnedHouse.unity
+  - m_enabled: 1
+    m_path: Assets/Level/Scenes/MainMenu/MainMenu.unity
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:
     m_Settings:
@@ -173,6 +173,8 @@ MonoBehaviour:
     - line: '|   preloadedAssets:'
     - line: '|   - {instanceID: 0}'
     - line: '|   - {instanceID: 0}'
+    - line: '|   - {fileID: -944628639613478452, guid: c348712bda248c246b8c49b3db54643f,
+        type: 3}'
     - line: '|   metroInputSource: 0'
     - line: '|   wsaTransparentSwapchain: 0'
     - line: '|   m_HolographicPauseOnTrackingLoss: 1'

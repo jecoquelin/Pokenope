@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using TMPro;
 using UnityEngine;
 
 [RequireComponent(typeof(FollowPlayerAround))]
@@ -13,6 +14,11 @@ public class Altar : Interactable
 
     [Header("Main du player")]
     public GameObject playerHand;
+
+    [Header("Autel de fin du jeu")]
+    public Boolean endOfGame;
+
+    public GameOver gameOverManager;
 
     void Start()
     {
@@ -37,14 +43,17 @@ public class Altar : Interactable
         if (rockIsOnThisAltar)
         {
             PickUpRock();
+            SetFollowText("X");
         }
         else if (rockIsInHand)
         {
             PlaceRockBack();
+            SetFollowText("X");
         }
         else
         {
             Debug.Log("La pierre n'est pas ici et le joueur ne l'a pas.");
+            SetFollowText("La pierre de vie est requise.");
         }
     }
 
@@ -67,6 +76,10 @@ public class Altar : Interactable
         StartCoroutine(MoveRockTo(lifeRockStand.transform, Vector3.zero, 0.3f, () =>
         {
             Debug.Log("Pierre reposée sur cet autel !");
+            if (endOfGame) {
+                // TODO lancer la fin du jeu
+                gameOverManager.ShowGameOver("Bravo vous avez sauvé tous les Pokémon\n\nMerci d'avoir joué !");
+            }
         }));
     }
 
@@ -74,12 +87,15 @@ public class Altar : Interactable
     {
         bool rockIsOnThisAltar = (lifeRock.transform.parent == lifeRockStand.transform);
         bool rockIsInHand = (lifeRock.transform.parent == playerHand.transform);
-
-        // Le script follow doit être actif uniquement quand la pierre est sur cet autel
         bool shouldEnable = rockIsOnThisAltar || rockIsInHand;
 
-        followScript.enabled = shouldEnable;
-        followScript.objectToShow.SetActive(shouldEnable);
+        if (shouldEnable)
+        {
+            SetFollowText("X");
+        }
+        // permet de desactiver le suivi du tooltip au besoin 
+        // followScript.enabled = shouldEnable;
+        // followScript.objectToShow.SetActive(shouldEnable);
     }
 
     public override void OnEnterArea(Entity entity)
@@ -108,6 +124,19 @@ public class Altar : Interactable
         onComplete?.Invoke();
 
         UpdateFollowState();
+    }
+
+    public void SetFollowText(string newText)
+    {
+        // D'abord TMP
+        TextMeshPro tmp = followScript.objectToShow.GetComponentInChildren<TextMeshPro>(true);
+        if (tmp != null)
+        {
+            tmp.text = newText;
+            return;
+        }
+
+        Debug.LogWarning("Aucun Text ou TextMeshProUGUI trouvé dans objectToShow.");
     }
 }
 
