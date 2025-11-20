@@ -32,6 +32,7 @@ public class PlayerEntity : Entity
     
     [SerializeField] private Transform leftHandTransform; 
     [SerializeField] private Transform rightHandTransform;
+    public GameOver gameOverManager;
     
     public static Camera GetCamera()
     {
@@ -110,7 +111,7 @@ public class PlayerEntity : Entity
     protected override void OnDie()
     {
         // Custom death behavior for player
-        Debug.Log("Player has died!");
+        gameOverManager.ShowGameOver("Vous êtes mort !");
     }
     
     public void SetCurrentInteractable([CanBeNull] Interactable interactable = null)
