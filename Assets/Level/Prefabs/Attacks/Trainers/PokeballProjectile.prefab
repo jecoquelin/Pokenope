@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6303336397089990607}
   - component: {fileID: 3314876554564071144}
   - component: {fileID: 1762576546156266217}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Point Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -132,7 +132,7 @@ GameObject:
   - component: {fileID: 6183842505234951319}
   - component: {fileID: 2183940319800127341}
   - component: {fileID: 146069582078929985}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Particle System
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4967,7 +4967,7 @@ GameObject:
   - component: {fileID: 6130651094941139032}
   - component: {fileID: 1821124366812117072}
   - component: {fileID: 6036910871634626735}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: PokeballProjectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5038,7 +5038,7 @@ SphereCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Radius: 0.08385849
-  m_Center: {x: -0.0002578944, y: 0, z: 0.0005392582}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &6036910871634626735
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5054,6 +5054,8 @@ MonoBehaviour:
   damage: 10
   speed: 10
   lifeTime: 5
+  minCaptureChance: 0.1
+  maxCaptureChance: 1
 --- !u!1001 &8255580737798177989
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5062,6 +5064,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6841499277139532075}
     m_Modifications:
+    - target: {fileID: -9017747793903836003, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
       propertyPath: m_LocalScale.x
       value: 8
@@ -5104,7 +5110,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 9.396518
+      value: 31.8
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
@@ -5122,17 +5128,69 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bottom
       objectReference: {fileID: 0}
+    - target: {fileID: -6670434346865581389, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: -5546674382428101019, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: -4882560010598373541, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: -4714817154256824709, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
       propertyPath: m_Name
       value: Top
+      objectReference: {fileID: 0}
+    - target: {fileID: -4714817154256824709, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: -4359099653590517664, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: -3800638077988943003, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: -3443597197394424847, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: -3124147030367734746, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: -2528373557308430757, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: -1222609980793816726, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: -791855574909472290, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 90
       objectReference: {fileID: 0}
+    - target: {fileID: 137721483805630059, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 733066434595402914, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
       propertyPath: m_Name
       value: Pokeball
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 1321698360760406216, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
       propertyPath: m_LocalRotation.w
@@ -5148,7 +5206,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1321698360760406216, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
+      value: -62.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 2938095327767026997, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6962341100084282388, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 8291364639511968859, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5160,6 +5230,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3786434493543830665}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2900044301576573034}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4905682638172036355}
   m_SourcePrefab: {fileID: 100100000, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
 --- !u!4 &8438355427585549102 stripped
 Transform:
@@ -5189,3 +5265,115 @@ Animation:
   m_AnimatePhysics: 0
   m_UpdateMode: 0
   m_CullingType: 0
+--- !u!82 &2900044301576573034
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9102020179994982804}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &4905682638172036355
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9102020179994982804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1be977f743b6b4da2aa968bd7bcf0dec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundClips:
+  - {fileID: 8300000, guid: de8c76bdb51e248f38e4187f57da9804, type: 3}
+  - {fileID: 8300000, guid: aa9869e35d5a6425084079796de2d232, type: 3}

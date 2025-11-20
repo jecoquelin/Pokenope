@@ -7,8 +7,9 @@ using UnityEngine.Serialization;
 
 public class PlayerEntity : Entity
 {
-    protected Camera _camera; 
+    protected Camera _camera;
 
+    [SerializeField] private GameObject mouth;
     [SerializeField] private HUDController hud;
     [SerializeField] private AttackSystem attackSystem;
 
@@ -103,7 +104,6 @@ public class PlayerEntity : Entity
     public override bool TakeDamage(float amount, Entity attacker = null)
     {
         var taken = base.TakeDamage(amount, attacker);
-        Debug.Log($"Player took {amount} damage, current health: {health}");
         return taken;
     }
     
@@ -135,7 +135,8 @@ public class PlayerEntity : Entity
 
         if (_currentInteractable == interactable)
             SetCurrentInteractable();
-            interactable.OnExitArea(this);
+        
+        interactable.OnExitArea(this);
     }
 
     public void OnInteract(InputAction.CallbackContext context)
@@ -167,6 +168,6 @@ public class PlayerEntity : Entity
     
     public void OnAttackSpecial(InputAction.CallbackContext context)
     {
-        attackSystem.PerformAttack(2, this);
+        attackSystem.PerformAttack(2, this, attachTo: mouth);
     }
 }

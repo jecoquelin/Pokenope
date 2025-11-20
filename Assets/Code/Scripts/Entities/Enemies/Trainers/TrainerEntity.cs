@@ -14,7 +14,7 @@ internal enum TrainerPatrolModes
     Points,
 }
 
-[RequireComponent(typeof(NavMeshAgent))]
+[RequireComponent(typeof(NavMeshAgent), typeof(AudioController))]
 public class TrainerEntity : AI<TrainerStates>
 {
     private static readonly int Speed = Animator.StringToHash("Speed");
@@ -41,7 +41,7 @@ public class TrainerEntity : AI<TrainerStates>
     [Tooltip("The speed when patrolling")]
     [SerializeField] private float patrolMaxSpeed = 1f;
     
-    [Header("Path Finding [ATTACK")]
+    [Header("Path Finding [ATTACK]")]
     [Tooltip("The distance at which the trainer will start attacking the target")]
     [Min(0f)] [SerializeField] private float attackDistance = 10f;
     [Tooltip("The distance at which the trainer will stop walking to the target")]
@@ -73,10 +73,12 @@ public class TrainerEntity : AI<TrainerStates>
     protected GameObject Target;
     protected Entity TargetEntity;
     protected CapsuleCollider Collider;
+    protected AudioController AudioController;
     
     private void Start()
     {
         Agent = GetComponent<NavMeshAgent>();
+        AudioController = GetComponent<AudioController>();
         
         _lifeTextMesh = lifeText.GetComponent<TextMeshProUGUI>();
         _hasIdleState = idleMaxTime > 0f && idleMaxTime >= idleMinTime;
@@ -85,7 +87,6 @@ public class TrainerEntity : AI<TrainerStates>
         Body = transform.Find("Body").gameObject;
         Animator = Body.GetComponent<Animator>();
         Player = GameObject.FindWithTag("Player");
-        print(Player.name);
         Collider = GetComponent<CapsuleCollider>();
         
         SetState(TrainerStates.Idle);
@@ -127,6 +128,8 @@ public class TrainerEntity : AI<TrainerStates>
 
     protected override void OnDie()
     {
+        AudioController.PlaySound("death");
+        
         Collider.enabled = false;
         Agent.enabled = false;
         Animator.enabled = false;
@@ -208,6 +211,9 @@ public class TrainerEntity : AI<TrainerStates>
     {
         Target = target;
         if (!Target) return;
+        
+        AudioController.PlaySound("alert");
+        
         TargetEntity = Target.GetComponent<Entity>();
         SetState(TrainerStates.Attack);
         Agent.stoppingDistance = attackStopDistance;
@@ -217,6 +223,8 @@ public class TrainerEntity : AI<TrainerStates>
     
     protected virtual void GoSearch()
     {
+        // AudioController.PlaySound("lost_target");
+        
         SetState(TrainerStates.Search);
         ChangeSearchWaitingTime();
         Agent.stoppingDistance = 0f;
@@ -267,18 +275,22 @@ public class TrainerEntity : AI<TrainerStates>
         if (Agent.velocity.magnitude >= 0.1) return;
         
         var t = GetStateTime();
-        Animator.SetTrigger(Attack);
+        var remainingAttackTime =  AttackSystem.GetRemainingCooldown(attackPattern[_currentAttackIndex]);
+
+        if (remainingAttackTime <= 0f)
+            Animator.SetTrigger(Attack);
     }
     
     public void OnAnimationThrowEnd()
     {
+        AudioController.PlaySound("attack");
         AttackSystem.PerformAttack(attackPattern[_currentAttackIndex], this);
         _currentAttackIndex = (_currentAttackIndex + 1) % attackPattern.Length;
     }
     
     public void OnAnimationThrowStart()
     {
-        print("thrown start");
+        
     }
     
     [StateHandler((int)TrainerStates.Search)]

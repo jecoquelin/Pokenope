@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   damage: 1
   animationPrefab: {fileID: 6387789062964347881, guid: 5d00b9a1b20da427f9fd2bc6d09afc3d, type: 3}
+  spraySound: {fileID: 8300000, guid: ab137bfef8d5a4518b85288896de3ec5, type: 3}

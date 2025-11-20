@@ -5,10 +5,17 @@ public class SprayAttackBase : AttackBase
 {
     [SerializeField] private GameObject animationPrefab;
     
-    public override void Execute(Entity attacker, Transform fromPoint = null)
+    public override GameObject Execute(Entity attacker, Transform fromPoint = null)
     {
         var startPosition = fromPoint != null ? fromPoint.position : attacker.GetAttackStartPosition();
-        var animation = Instantiate(animationPrefab, startPosition, attacker.transform.rotation);
+        var rotation = fromPoint != null ? fromPoint.rotation : attacker.transform.rotation;
+        
+        var animation = Instantiate(animationPrefab, startPosition, rotation);
+        var sprayAttackComponent = animation.GetComponentsInChildren<SprayAttack>()[0];
+        sprayAttackComponent.SetOwner(attacker);
+        
         animation.transform.SetParent(attacker.transform);
+
+        return animation;
     }
 }

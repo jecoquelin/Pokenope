@@ -1,11 +1,13 @@
+using JetBrains.Annotations;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Game/Entity/Attacks/Projectile Attack Base", fileName = "New Projectile Attack")]
 public class ProjectileAttackBase : AttackBase
 {
     [SerializeField] private GameObject projectilePrefab;
+    [SerializeField] [CanBeNull] private AudioClip startSound;
     
-    public override void Execute(Entity attacker, Transform fromPoint = null)
+    public override GameObject Execute(Entity attacker, Transform fromPoint = null)
     {
         Vector3 startPosition;
         Vector3 direction;
@@ -23,5 +25,10 @@ public class ProjectileAttackBase : AttackBase
         var projectileComponent = projectile.GetComponent<Projectile>();
         projectileComponent.SetOwner(attacker);
         projectileComponent.SetDirection(direction);
+        
+        if (startSound != null)
+            AudioSource.PlayClipAtPoint(startSound, startPosition);
+
+        return projectile;
     }
 }

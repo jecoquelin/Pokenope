@@ -8,21 +8,42 @@ public class SprayAttack : MonoBehaviour
     [SerializeField] private float damage = 0.001f;
     [Tooltip("In seconds")]
     [SerializeField] private float duration = 5f;
+    [SerializeField] private float fadeOutTime = 0.5f; 
 
     [SerializeField] private GameObject root;
     
+    private AudioSource _audioSource;
+    private float _startParticlesRate;
+    private float _startAudioVolume;
+    private float _currentLifetime;
+    private float _fadeOutStartTime;
+    
     private Entity _owner;
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        _audioSource = GetComponent<AudioSource>();
+        
+        _startAudioVolume = 1f;
+        
+        _audioSource.volume = _startAudioVolume;
+        _audioSource.Play();
+        
+        _fadeOutStartTime = duration - fadeOutTime;
+
         Destroy(root, duration);
     }
 
-    // Update is called once per frame
     void Update()
     {
+        _currentLifetime += Time.deltaTime;
+
+        if (!(_currentLifetime >= _fadeOutStartTime)) return;
         
+        var fadeProgress = Mathf.Clamp01((_currentLifetime - _fadeOutStartTime) / fadeOutTime);
+        var remainingMultiplier = 1.0f - fadeProgress;
+        
+        _audioSource.volume = _startAudioVolume * remainingMultiplier;
     }
     
     public void SetOwner(Entity owner)
@@ -36,6 +57,6 @@ public class SprayAttack : MonoBehaviour
 
         if (!entity) return;
         if (entity == _owner) return;
-        entity.TakeDamage(damage);
+        entity.TakeDamage(damage, _owner);
     }
 }
