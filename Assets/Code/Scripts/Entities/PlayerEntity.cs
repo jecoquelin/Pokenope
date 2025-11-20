@@ -15,9 +15,6 @@ public class PlayerEntity : Entity
 
     [CanBeNull] private Interactable _currentInteractable;
 
-    // [SerializeField] private float speed = 5f;
-
-    // private CharacterController controller;
     private GameObject _attackPoint;
 
     private bool hidden;
@@ -76,11 +73,6 @@ public class PlayerEntity : Entity
 
     void Update()
     {
-        // float x = Input.GetAxis("Horizontal"); // Q/D
-        // float z = Input.GetAxis("Vertical");   // Z/S
-
-        // Vector3 move = transform.right * x + transform.forward * z;
-        // controller.Move(move * speed * Time.deltaTime);
         
     }
 
