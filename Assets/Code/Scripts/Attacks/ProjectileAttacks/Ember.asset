@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   damage: 5
   projectilePrefab: {fileID: 2871365992964983617, guid: ce64cf94acdd04d5b9555b550d769f36, type: 3}
-  startSound: {fileID: 8300000, guid: c0756be10f02644cfb0cade531ffe04f, type: 3}
+  startSound: {fileID: 8300000, guid: b903646462cba4263926f5de3209c649, type: 3}

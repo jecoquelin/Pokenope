@@ -95,22 +95,26 @@ public class TrainerEntity : AI<TrainerStates>
     protected override void FixedUpdate()
     {
         if (IsDead()) return;
-        
-        Animator.ResetTrigger(Attack);
-
+    
         var isAttacking = IsState(TrainerStates.Attack);
-        if (CanSee(Player)) {
+    
+        if (CanSee(Player)) 
+        {
             if (!isAttacking)
                 GoAttack(Player);
         }
         else if (isAttacking) 
+        {
             GoSearch();
-        
+        }
+    
         base.FixedUpdate();
-        
+    
         _lifeTextMesh.text = health.ToString("F1");
-        
-        Agent.isStopped = Animator.GetCurrentAnimatorStateInfo(0).IsName("Attack");
+    
+        bool isAttackAnim = Animator.GetCurrentAnimatorStateInfo(0).shortNameHash == Animator.StringToHash("Attack");
+        Agent.isStopped = isAttackAnim; 
+    
         Animator.SetFloat(Speed, Agent.velocity.magnitude);
     }
 
@@ -136,6 +140,14 @@ public class TrainerEntity : AI<TrainerStates>
         lifeText.SetActive(false);
         
         Destroy(gameObject, 5f);
+    }
+
+    public override bool TakeDamage(float amount, [CanBeNull] Entity attacker = null)
+    {
+        if (!WillKillMe(amount))
+            AudioController.PlaySound("pain");
+        
+        return base.TakeDamage(amount, attacker);
     }
 
 
@@ -263,22 +275,47 @@ public class TrainerEntity : AI<TrainerStates>
         }
     }
 
+    protected bool AttackedAlready = false;
+
     [StateHandler((int)TrainerStates.Attack)]
     protected virtual void OnAttack()
     {
-        Agent.SetDestination(Target.transform.position);
-        
-        var direction = Target.transform.position - hand.transform.position;
-        var rotation = Quaternion.LookRotation(direction);
-        transform.rotation = Quaternion.Slerp(transform.rotation, rotation, Time.deltaTime * 10f);
-        
-        if (Agent.velocity.magnitude >= 0.1) return;
-        
-        var t = GetStateTime();
-        var remainingAttackTime =  AttackSystem.GetRemainingCooldown(attackPattern[_currentAttackIndex]);
+        var direction = Target.transform.position - transform.position;
+        direction.y = 0;
+    
+        if (direction != Vector3.zero)
+        {
+            var rotation = Quaternion.LookRotation(direction);
+            transform.rotation = Quaternion.Slerp(transform.rotation, rotation, Time.deltaTime * 10f);
+        }
+    
+        var dist = Vector3.Distance(transform.position, Target.transform.position);
+        if (dist > attackStopDistance)
+        {
+            Agent.SetDestination(Target.transform.position);
+        }
+        else
+        {
+            Agent.ResetPath(); // Stop moving to rotate cleanly
+        }
 
-        if (remainingAttackTime <= 0f)
-            Animator.SetTrigger(Attack);
+        // 3. Attack Trigger Logic
+        // Wait for cooldown AND ensure we are not currently moving fast
+        if (Agent.velocity.magnitude > 0.1f && dist > attackStopDistance) return;
+
+        var remainingAttackTime = AttackSystem.GetRemainingCooldown(attackPattern[_currentAttackIndex]);
+
+        switch (remainingAttackTime)
+        {
+            case <= 0f when !AttackedAlready:
+                Animator.SetTrigger(Attack);
+                AudioController.PlaySound("attack");
+                AttackedAlready = true;
+                break;
+            case > 0f:
+                AttackedAlready = false;
+                break;
+        }
     }
     
     public void OnAnimationThrowEnd()

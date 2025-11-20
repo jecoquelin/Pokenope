@@ -43,6 +43,13 @@ public abstract class Entity : MonoBehaviour
         return true;
     }
 
+    public virtual bool WillKillMe(float amount)
+    {
+        if (invincible || IsDead()) return false;
+        
+        return health - amount <= 0f;
+    }
+
     public virtual bool Heal(float amount, [CanBeNull] Entity healer = null)
     {
         if (IsDead()) return false;

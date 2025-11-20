@@ -484,19 +484,71 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   soundGroups:
   - groupName: idle
-    clips: []
+    clips:
+    - {fileID: 8300000, guid: 2e3a425cb2da0481fba20313980a30d9, type: 3}
+    - {fileID: 8300000, guid: 24b3a9e10499f4b7d8fba04846493bad, type: 3}
+    - {fileID: 8300000, guid: d48a2fc6cc81e4b688c206b85e2e95c2, type: 3}
+    - {fileID: 8300000, guid: 5beb7b508acda48d5bf35ddbdfda6f46, type: 3}
+    - {fileID: 8300000, guid: adf4bc8e9d4854f76bb3ce60f4583f8a, type: 3}
+    - {fileID: 8300000, guid: 0aae336b3f6b14b4ba4b64039b45d62e, type: 3}
+    - {fileID: 8300000, guid: 694658a3d6af04e3f9645b5b80ce7577, type: 3}
+    - {fileID: 8300000, guid: 7f82bccf357a248d2a944f70f56b278e, type: 3}
+    - {fileID: 8300000, guid: 104fb170376174c6aa9428286b35f673, type: 3}
+    - {fileID: 8300000, guid: 63c7098a09a084d16ba6940e04358a2f, type: 3}
+    - {fileID: 8300000, guid: 9c4f883eb89324e308b1b7cab14f9ff7, type: 3}
+    - {fileID: 8300000, guid: e071c64a4efe64ac4a1ad5178883ab49, type: 3}
   - groupName: attack
-    clips: []
+    clips:
+    - {fileID: 8300000, guid: 97c0ad3f0eb5b494fa2cc7b9776cdba9, type: 3}
+    - {fileID: 8300000, guid: f8fbe0e0073a34817967277688558748, type: 3}
+    - {fileID: 8300000, guid: ed5caf359458a4881a2b3f782ca0dfe9, type: 3}
+    - {fileID: 8300000, guid: f90d5d35c5d044f32b92651f7221c03d, type: 3}
+    - {fileID: 8300000, guid: b96308b0416134d60a86a97eece72834, type: 3}
+    - {fileID: 8300000, guid: c0a54b01fdd65445f80e92dad8e58d0b, type: 3}
+    - {fileID: 8300000, guid: 87bd28a7d9ff845c480e76b3293f1fd3, type: 3}
+    - {fileID: 8300000, guid: e605b1cfeb7df4d59ad9ecc44de201b8, type: 3}
+    - {fileID: 8300000, guid: 9e7f3370cba59479ebdaa5823553270d, type: 3}
+    - {fileID: 8300000, guid: e65af2bed188f40c6be4dc815de4215e, type: 3}
+    - {fileID: 8300000, guid: 74c33c382ede14873ad6c6550860bcd7, type: 3}
+    - {fileID: 8300000, guid: 2430ef7b735524a6fab0d5c98b275270, type: 3}
+    - {fileID: 8300000, guid: ff05677cdb0754eb0acdc917493e98b5, type: 3}
+    - {fileID: 8300000, guid: ae850649fc60c48d1be998381b340235, type: 3}
+    - {fileID: 8300000, guid: 12c0abac7ef154e41872089c0c402d6e, type: 3}
+    - {fileID: 8300000, guid: 1eaf00771b6be4b65bc2d528a6372de5, type: 3}
   - groupName: alert
     clips: []
   - groupName: death
-    clips: []
+    clips:
+    - {fileID: 8300000, guid: 4e390267cd90e47c0be3a9d186696c84, type: 3}
+    - {fileID: 8300000, guid: da2e67677dd0a468097f470daa9ef478, type: 3}
+    - {fileID: 8300000, guid: 16035fd9b59df43bfa28169e79fe9252, type: 3}
+    - {fileID: 8300000, guid: f85c45e518bf74219a39d68393accae9, type: 3}
+    - {fileID: 8300000, guid: 8d69a1bc79a8e4f9f844d23e42a41b22, type: 3}
+    - {fileID: 8300000, guid: eee9d70710d614073bb048bbd674de92, type: 3}
+    - {fileID: 8300000, guid: f3578bed0629f4730b43d9bec08d6f83, type: 3}
+    - {fileID: 8300000, guid: 53ddcb1df49d94b8199842506f03385d, type: 3}
+    - {fileID: 8300000, guid: 6d826181dfdb24b86968343a79c9a9c6, type: 3}
+    - {fileID: 8300000, guid: 56d1de7911bab42d5ac014e8fcabdaa3, type: 3}
+    - {fileID: 8300000, guid: a29b7b14daadc4b8faba3d912f9da90e, type: 3}
   - groupName: footstep
     clips: []
-  - groupName: lost_target
+  - groupName: lostpray
     clips:
-    - {fileID: 8300000, guid: ad1d222a3c3f24c859cebf77594f777c, type: 3}
-    - {fileID: 8300000, guid: af8e34695a70b44fcbeef0990861bb88, type: 3}
+    - {fileID: 8300000, guid: be1df533d2e6a4b9681806b88f54e682, type: 3}
+    - {fileID: 8300000, guid: 5a74e8db6ae564884a95f7e94b5193d5, type: 3}
+    - {fileID: 8300000, guid: cb851d24ecf9a4b08bc52eac456bc659, type: 3}
+    - {fileID: 8300000, guid: e3f380b95d3da4affb0cc35804e97b9b, type: 3}
+    - {fileID: 8300000, guid: a20b8b7c7ceac4facad3f893801cb844, type: 3}
+    - {fileID: 8300000, guid: b0dbd79bef86b4113b6e48689ef20d18, type: 3}
+  - groupName: pain
+    clips:
+    - {fileID: 8300000, guid: 4431c1ebbe0e845ee8a67e41b3b020e2, type: 3}
+    - {fileID: 8300000, guid: f4a5fa26852b74b5dacf50a7a339a0f7, type: 3}
+    - {fileID: 8300000, guid: c8d92ad2d8a3440dfaf8474550b315b3, type: 3}
+    - {fileID: 8300000, guid: 24f55215be48c4f65827cb23f754e8e3, type: 3}
+    - {fileID: 8300000, guid: 5c9eabe99a2ca4c30972fa72e5724bd2, type: 3}
+    - {fileID: 8300000, guid: a9b47d10b4f8f43f89e017f814f3be77, type: 3}
+    - {fileID: 8300000, guid: ec35f56b1330d440596fc6ed0ff4737d, type: 3}
 --- !u!1001 &401826749269193297
 PrefabInstance:
   m_ObjectHideFlags: 0

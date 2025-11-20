@@ -45,14 +45,16 @@ public class AudioController : MonoBehaviour
     /// C'est cette fonction que vos autres scripts et vos Animation Events appelleront.
     /// </summary>
     /// <param name="groupName">Le nom du groupe de sons à jouer (ex: "Attack", "Footstep")</param>
-    public void PlaySound(string groupName)
+    public float PlaySound(string groupName)
     {
-        if (!_soundDictionary.TryGetValue(groupName, out var clips)) return;
-        if (clips == null || clips.Length == 0) return;
+        if (!_soundDictionary.TryGetValue(groupName, out var clips)) return 0;
+        if (clips == null || clips.Length == 0) return 0;
 
         var clipToPlay = clips[Random.Range(0, clips.Length)];
 
-        if (clipToPlay != null)
+        if (clipToPlay)
             _audioSource.PlayOneShot(clipToPlay);
+        
+        return clipToPlay.length;
     }
 }
