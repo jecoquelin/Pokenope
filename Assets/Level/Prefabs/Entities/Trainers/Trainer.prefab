@@ -316,6 +316,9 @@ MonoBehaviour:
   - attack: {fileID: 11400000, guid: d97eb8d9abe3a49309a7875c7bd85bbd, type: 2}
     cooldown: 0.5
     lastAttackTime: 0
+  - attack: {fileID: 11400000, guid: fa28ce36532f14a66bd4be9de7934958, type: 2}
+    cooldown: 0.5
+    lastAttackTime: 0
 --- !u!114 &4496276710496236248
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -347,7 +350,7 @@ MonoBehaviour:
   attackDistance: 10
   attackStopDistance: 6
   attackCooldown: 1
-  attackPattern: 00000000
+  attackPattern: 0000000001000000
   searchMinTime: 3
   searchMaxTime: 7
   lifeText: {fileID: 5817555502891492806}
@@ -601,7 +604,7 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1043028611861905595, guid: a665d26bf3f0c8f4bb4797e811962f4b, type: 3}
+    - target: {fileID: 8222538932699489635, guid: a665d26bf3f0c8f4bb4797e811962f4b, type: 3}
       propertyPath: targetObject
       value: 
       objectReference: {fileID: 7140656222981091393}
