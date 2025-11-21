@@ -752,7 +752,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7140656222981091393, guid: a0f43baab507b45e8b57d9a2c4ec7a6c, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 6075853543783620901, guid: a0f43baab507b45e8b57d9a2c4ec7a6c, type: 3}
@@ -1168,7 +1168,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7140656222981091393, guid: a0f43baab507b45e8b57d9a2c4ec7a6c, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 6075853543783620901, guid: a0f43baab507b45e8b57d9a2c4ec7a6c, type: 3}
@@ -1203,7 +1203,7 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: d97eb8d9abe3a49309a7875c7bd85bbd, type: 2}
     - target: {fileID: 4118655993443216704, guid: a0f43baab507b45e8b57d9a2c4ec7a6c, type: 3}
       propertyPath: attackEntries.Array.data[1].cooldown
-      value: 0.1
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 4496276710496236248, guid: a0f43baab507b45e8b57d9a2c4ec7a6c, type: 3}
       propertyPath: agent

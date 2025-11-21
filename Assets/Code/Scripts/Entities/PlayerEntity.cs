@@ -11,6 +11,7 @@ public class PlayerEntity : Entity
 
     [SerializeField] private GameObject mouth;
     [SerializeField] private HUDController hud;
+    [SerializeField] private GameObject hudGameObject;
     [SerializeField] private AttackSystem attackSystem;
 
     [CanBeNull] private Interactable _currentInteractable;
@@ -33,6 +34,7 @@ public class PlayerEntity : Entity
     [SerializeField] private Transform leftHandTransform; 
     [SerializeField] private Transform rightHandTransform;
     public GameOver gameOverManager;
+    protected AudioController AudioController;
     
     public static Camera GetCamera()
     {
@@ -45,6 +47,7 @@ public class PlayerEntity : Entity
     {
         base.Awake();
         
+        AudioController = GetComponent<AudioController>();
     }
     
     void OnEnable()
@@ -105,13 +108,24 @@ public class PlayerEntity : Entity
     public override bool TakeDamage(float amount, Entity attacker = null)
     {
         var taken = base.TakeDamage(amount, attacker);
+
+        AudioController.PlaySound("pain");
+        
         return taken;
     }
     
     protected override void OnDie()
     {
         // Custom death behavior for player
+        hudGameObject.SetActive(false);
         gameOverManager.ShowGameOver("Vous êtes mort !");
+    }
+
+    public void OnCapturedByPokeball()
+    {
+        SetHealth(0);
+        hudGameObject.SetActive(false);
+        gameOverManager.ShowGameOver("Vous avez été capturé :( \nMerci d'avoir essayé !");
     }
     
     public void SetCurrentInteractable([CanBeNull] Interactable interactable = null)

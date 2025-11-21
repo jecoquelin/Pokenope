@@ -102,21 +102,28 @@ public class PokeballProjectile : Projectile
         Animations.Play(OpeningClip.name);
         
         yield return new WaitForSeconds(OpeningClip.length / 2);
-        
-        if (!entityToCapture.CompareTag("Player"))
+
+        if (entityToCapture.CompareTag("Player"))
+        {
+            var player = entityToCapture.GetComponent<PlayerEntity>();
+            player.OnCapturedByPokeball();
+        }
+        else
+        {
             Destroy(entityToCapture.gameObject);
+            
+            yield return new WaitForSeconds(OpeningClip.length / 2);
         
-        yield return new WaitForSeconds(OpeningClip.length / 2);
+            Rb.useGravity = true;
+            Rb.isKinematic = false;
         
-        Rb.useGravity = true;
-        Rb.isKinematic = false;
+            // Wait until the pokeball touch the ground
+            while (Rb.linearVelocity.y > 0.01f) yield return null;
         
-        // Wait until the pokeball touch the ground
-        while (Rb.linearVelocity.y > 0.01f) yield return null;
+            Animations.Play(CaptureClip.name);
         
-        Animations.Play(CaptureClip.name);
-        
-        yield return new WaitForSeconds(CaptureClip.length);
-        Destroy(gameObject);
+            yield return new WaitForSeconds(CaptureClip.length);
+            Destroy(gameObject);
+        }
     }
 }

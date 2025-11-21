@@ -70,6 +70,7 @@ public class TrainerEntity : AI<TrainerStates>
     protected Animator Animator;
     protected GameObject Body;
     protected GameObject Player;
+    protected PlayerEntity PlayerEntity;
     protected GameObject Target;
     protected Entity TargetEntity;
     protected CapsuleCollider Collider;
@@ -87,6 +88,7 @@ public class TrainerEntity : AI<TrainerStates>
         Body = transform.Find("Body").gameObject;
         Animator = Body.GetComponent<Animator>();
         Player = GameObject.FindWithTag("Player");
+        PlayerEntity = Player.GetComponent<PlayerEntity>();
         Collider = GetComponent<CapsuleCollider>();
         
         SetState(TrainerStates.Idle);
@@ -94,6 +96,12 @@ public class TrainerEntity : AI<TrainerStates>
     
     protected override void FixedUpdate()
     {
+        if (PlayerEntity.IsDead())
+        {
+            Destroy(this);
+            return;
+        }
+        
         if (IsDead()) return;
     
         var isAttacking = IsState(TrainerStates.Attack);
@@ -304,30 +312,34 @@ public class TrainerEntity : AI<TrainerStates>
         if (Agent.velocity.magnitude > 0.1f && dist > attackStopDistance) return;
 
         var remainingAttackTime = AttackSystem.GetRemainingCooldown(attackPattern[_currentAttackIndex]);
-
-        switch (remainingAttackTime)
-        {
-            case <= 0f when !AttackedAlready:
-                Animator.SetTrigger(Attack);
-                AudioController.PlaySound("attack");
-                AttackedAlready = true;
-                break;
-            case > 0f:
-                AttackedAlready = false;
-                break;
+        
+        if (remainingAttackTime <= 0f)
+        { 
+            Animator.SetTrigger(Attack);
         }
+
+        // switch (remainingAttackTime)
+        // {
+        //     case <= 0f when !AttackedAlready:
+        //         Animator.SetTrigger(Attack);
+        //         AudioController.PlaySound("attack");
+        //         AttackedAlready = true;
+        //         break;
+        //     case > 0f:
+        //         AttackedAlready = false;
+        //         break;
+        // }
     }
     
     public void OnAnimationThrowEnd()
     {
-        AudioController.PlaySound("attack");
         AttackSystem.PerformAttack(attackPattern[_currentAttackIndex], this);
         _currentAttackIndex = (_currentAttackIndex + 1) % attackPattern.Length;
     }
     
     public void OnAnimationThrowStart()
     {
-        
+        AudioController.PlaySound("attack");
     }
     
     [StateHandler((int)TrainerStates.Search)]

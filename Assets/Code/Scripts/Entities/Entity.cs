@@ -58,6 +58,11 @@ public abstract class Entity : MonoBehaviour
 
         return true;
     }
+    
+    protected void SetHealth(float newHealth)
+    {
+        health = Mathf.Clamp(newHealth, 0f, maxHealth);
+    }
 
     protected virtual void OnDie()
     {
