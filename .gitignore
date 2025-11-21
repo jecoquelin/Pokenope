@@ -117,3 +117,5 @@ External/*
 !External/.gitkeep
 
 Assets\ Imports/
+
+CodeCoverage
