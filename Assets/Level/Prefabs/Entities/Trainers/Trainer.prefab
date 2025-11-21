@@ -611,8 +611,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 111434, guid: a665d26bf3f0c8f4bb4797e811962f4b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1961108661754410422}
   m_SourcePrefab: {fileID: 100100000, guid: a665d26bf3f0c8f4bb4797e811962f4b, type: 3}
+--- !u!1 &401826749269213467 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 111434, guid: a665d26bf3f0c8f4bb4797e811962f4b, type: 3}
+  m_PrefabInstance: {fileID: 401826749269193297}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1961108661754410422
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 401826749269213467}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9a9dabed925458888f7092df5c2a76c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetObject: {fileID: 7140656222981091393}
+  targetComponentName: TrainerEntity
+  methodPrefix: OnAnimation
+  methodSuffix: 
 --- !u!1 &401826749269304265 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 184728, guid: a665d26bf3f0c8f4bb4797e811962f4b, type: 3}
