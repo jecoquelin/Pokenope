@@ -1,5 +1,7 @@
 using System;
+using JetBrains.Annotations;
 using UnityEngine;
+using UnityEngine.Internal;
 
 [RequireComponent(typeof(Rigidbody), typeof(Collider))]
 public class Projectile : MonoBehaviour
@@ -8,15 +10,22 @@ public class Projectile : MonoBehaviour
     [SerializeField] protected float speed = 10f;
     [SerializeField] protected float lifeTime = 5f;
     
+    [SerializeField] [CanBeNull] protected AudioController audioController;
+    
     protected Entity Owner;
     protected Vector3 Direction;
     
     protected Rigidbody Rb;
     
-    protected void Awake()
+    protected virtual void Awake()
     {
         Destroy(gameObject, lifeTime);
         Rb = GetComponent<Rigidbody>();
+    }
+    
+    public virtual void Kill(float t = 0f)
+    {
+        Destroy(gameObject, t);
     }
 
     protected virtual void OnOverlap(GameObject other)
@@ -26,14 +35,21 @@ public class Projectile : MonoBehaviour
         if (entity != null)
         {
             if (entity == Owner) return;
-            entity.TakeDamage(damage);
+            entity.TakeDamage(damage, Owner);
         }
 
-        Destroy(gameObject);
+        Kill();
+    }
+    
+    protected void PlayCollisionSound()
+    {
+        if (audioController != null)
+            audioController.PlaySound("collision", true);
     }
     
     protected virtual void OnCollisionEnter(Collision other)
     {
+        PlayCollisionSound();
         OnOverlap(other.gameObject);
     }
 

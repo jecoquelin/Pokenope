@@ -95,7 +95,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3963114738599736284}
-  - component: {fileID: 5632753352578417310}
+  - component: {fileID: 8223269321097468964}
   - component: {fileID: 1750951768730942352}
   - component: {fileID: 7772399315700473794}
   - component: {fileID: 5972036259489870987}
@@ -123,7 +123,7 @@ Transform:
   - {fileID: 3860017838335481548}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -180, z: 0}
---- !u!114 &5632753352578417310
+--- !u!114 &8223269321097468964
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -132,12 +132,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 2871365992964983617}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 111bac990cf747ff91b388b48199de30, type: 3}
+  m_Script: {fileID: 11500000, guid: 6111b1c40355c4685bc690df233961a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   damage: 10
-  speed: 30
+  speed: 50
   lifeTime: 5
+  audioController: {fileID: 0}
+  trailParticles: {fileID: 738557567688111335}
 --- !u!54 &1750951768730942352
 Rigidbody:
   m_ObjectHideFlags: 0

@@ -1,10 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-/// <summary>
-/// Une classe "helper" qui permet de voir nos groupes de sons
-/// dans l'Inspecteur d'Unity.
-/// </summary>
 [System.Serializable]
 public class SoundGroup
 {
@@ -12,26 +8,23 @@ public class SoundGroup
     public AudioClip[] clips;
 }
 
-/// <summary>
-/// Un contrôleur audio générique qui peut jouer des sons
-/// au hasard à partir de groupes de sons définis par un nom.
-/// </summary>
 [RequireComponent(typeof(AudioSource))]
 public class AudioController : MonoBehaviour
 {
-    [Header("Groupes de Sons")]
-    [Tooltip("Définissez tous les groupes de sons pour cet objet ici.")]
+    [Header("Sound Groups")]
     [SerializeField] private SoundGroup[] soundGroups;
 
     private AudioSource _audioSource;
-    
     private Dictionary<string, AudioClip[]> _soundDictionary;
+    
+    // Stores the timestamp when a specific group will finish playing
+    private Dictionary<string, float> _groupCooldowns;
 
     private void Awake()
     {
         _audioSource = GetComponent<AudioSource>();
-        
         _soundDictionary = new Dictionary<string, AudioClip[]>();
+        _groupCooldowns = new Dictionary<string, float>();
 
         foreach (SoundGroup group in soundGroups)
         {
@@ -41,20 +34,39 @@ public class AudioController : MonoBehaviour
     }
 
     /// <summary>
-    /// Fonction publique principale. Joue un son au hasard du groupe demandé.
-    /// C'est cette fonction que vos autres scripts et vos Animation Events appelleront.
+    /// Plays a random sound from the requested group.
     /// </summary>
-    /// <param name="groupName">Le nom du groupe de sons à jouer (ex: "Attack", "Footstep")</param>
-    public float PlaySound(string groupName)
+    /// <param name="groupName"></param>
+    /// <param name="preventOverlap">If true, the sound won't play if this specific group is already playing.</param>
+    public float PlaySound(string groupName, bool preventOverlap = false)
     {
-        if (!_soundDictionary.TryGetValue(groupName, out var clips)) return 0;
-        if (clips == null || clips.Length == 0) return 0;
+        if (!_soundDictionary.TryGetValue(groupName, out var clips)) return 0f;
+        if (clips == null || clips.Length == 0) return 0f;
+
+        // Check if the group is currently blocked by a cooldown
+        if (preventOverlap)
+        {
+            if (_groupCooldowns.TryGetValue(groupName, out float endTime))
+            {
+                if (Time.time < endTime) return 0f; // Still playing, skip
+            }
+        }
 
         var clipToPlay = clips[Random.Range(0, clips.Length)];
 
         if (clipToPlay)
+        {
             _audioSource.PlayOneShot(clipToPlay);
+            
+            // Update the cooldown for this group if overlap prevention is requested
+            if (preventOverlap)
+            {
+                _groupCooldowns[groupName] = Time.time + clipToPlay.length;
+            }
+            
+            return clipToPlay.length;
+        }
         
-        return clipToPlay.length;
+        return 0f;
     }
 }

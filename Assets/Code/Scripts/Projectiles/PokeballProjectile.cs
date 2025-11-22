@@ -7,9 +7,10 @@ public class PokeballProjectile : Projectile
     
     [Header("Capture Settings")]
     [Range(0f, 1f)]
-    [SerializeField] private float minCaptureChance = 0.1f; // 10% de chance à 100% de vie
+    [SerializeField] private float minCaptureChance = 0.001f; // 0.1% de chance à 100% de vie
     [Range(0f, 1f)]
     [SerializeField] private float maxCaptureChance = 1.0f; // 100% de chance à 0% de vie
+    [SerializeField] private AudioController audioController;
     
     private GameObject _body;
     protected Animation Animations;
@@ -28,6 +29,14 @@ public class PokeballProjectile : Projectile
         CaptureClip = Animations.GetClip("PokeballCapturing");
     }
     
+    protected override void OnCollisionEnter(Collision other)
+    {
+        if (other.gameObject.layer != LayerMask.NameToLayer("Entity"))
+            PlayCollisionSound();
+        
+        OnOverlap(other.gameObject);
+    }
+    
     protected override void OnOverlap(GameObject other)
     {
         if (IsCapturing) return;
@@ -44,6 +53,7 @@ public class PokeballProjectile : Projectile
             // Make the pokeball bounce off the entity
             var bounce = (transform.position - entity.transform.position).normalized;
             SetDirection(bounce);
+            audioController.PlaySound("miss");
 
             // On utilise la variable au lieu d'une valeur fixe
             Rb.AddForce(bounce * Random.Range(.6f, 1f) * 5f, ForceMode.Impulse);
