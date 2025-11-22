@@ -66,6 +66,7 @@ public class TrainerEntity : AI<TrainerStates>
     private int _currentAttackIndex = 0;
     private float _defaultStoppingDistance;
     private Vector3 _lastSeenPoint;
+    
     protected NavMeshAgent Agent;
     protected Animator Animator;
     protected GameObject Body;
