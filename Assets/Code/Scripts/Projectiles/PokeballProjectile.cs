@@ -111,15 +111,18 @@ public class PokeballProjectile : Projectile
     {
         Animations.Play(OpeningClip.name);
         
-        yield return new WaitForSeconds(OpeningClip.length / 2);
-
         if (entityToCapture.CompareTag("Player"))
         {
+            yield return new WaitForSeconds(OpeningClip.length * .8f);
+            
             var player = entityToCapture.GetComponent<PlayerEntity>();
             player.OnCapturedByPokeball();
+            Destroy(gameObject);
         }
         else
         {
+            yield return new WaitForSeconds(OpeningClip.length / 2);
+            
             Destroy(entityToCapture.gameObject);
             
             yield return new WaitForSeconds(OpeningClip.length / 2);
