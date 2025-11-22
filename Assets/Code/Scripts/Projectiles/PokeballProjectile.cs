@@ -109,34 +109,25 @@ public class PokeballProjectile : Projectile
     
     private IEnumerator CapturePlayerSequenceCoroutine(Entity entityToCapture)
     {
+        var player = entityToCapture.GetComponent<PlayerEntity>();
+        player.OnPreCapture();
+        player.SetInvincible(true);
+        
         Animations.Play(OpeningClip.name);
         
-        if (entityToCapture.CompareTag("Player"))
-        {
-            yield return new WaitForSeconds(OpeningClip.length * .8f);
+        yield return new WaitForSeconds(OpeningClip.length * .4f);
+        
+        var effect = entityToCapture.GetComponent<PlayerCaptureEffect>();
+        if (effect == null) yield break;
+        
+        Animations.Stop();
             
-            var player = entityToCapture.GetComponent<PlayerEntity>();
-            player.OnCapturedByPokeball();
-            Destroy(gameObject);
-        }
-        else
-        {
-            yield return new WaitForSeconds(OpeningClip.length / 2);
+        effect.TriggerCapture(transform); // 'this.transform' est la position de la ball
             
-            Destroy(entityToCapture.gameObject);
+        yield return new WaitForSeconds(1.25f);
             
-            yield return new WaitForSeconds(OpeningClip.length / 2);
-        
-            Rb.useGravity = true;
-            Rb.isKinematic = false;
-        
-            // Wait until the pokeball touch the ground
-            while (Rb.linearVelocity.y > 0.01f) yield return null;
-        
-            Animations.Play(CaptureClip.name);
-        
-            yield return new WaitForSeconds(CaptureClip.length);
-            Destroy(gameObject);
-        }
+        player.OnCapturedByPokeball();
+            
+        Destroy(gameObject);
     }
 }

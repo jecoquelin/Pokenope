@@ -31,6 +31,11 @@ public abstract class Entity : MonoBehaviour
     public float MoveSpeed => moveSpeed;
     public bool Invincible => invincible;
     
+    public virtual void SetInvincible(bool value)
+    {
+        invincible = value;
+    }
+    
     public virtual bool TakeDamage(float amount, [CanBeNull] Entity attacker = null)
     {
         if (invincible || IsDead()) return false;
