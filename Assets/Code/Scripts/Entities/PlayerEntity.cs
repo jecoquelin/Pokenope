@@ -4,9 +4,33 @@ using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
+using System.Collections.Generic;
 
 public class PlayerEntity : Entity
 {
+    private List<ITutorialObserver> tutorialObservers = new List<ITutorialObserver>();
+    
+    public void RegisterTutorialObserver(ITutorialObserver observer)
+    {
+        if (!tutorialObservers.Contains(observer))
+        {
+            tutorialObservers.Add(observer);
+        }
+    }
+
+    public void UnregisterTutorialObserver(ITutorialObserver observer)
+    {
+        tutorialObservers.Remove(observer);
+    }
+
+    private void NotifyAttackExecuted(int attackIndex)
+    {
+        foreach (var observer in tutorialObservers)
+        {
+            observer.OnAttackExecuted(attackIndex);
+        }
+    }
+
     protected Camera _camera;
 
     [SerializeField] private GameObject mouth;
@@ -163,18 +187,22 @@ public class PlayerEntity : Entity
         return Camera.transform.forward;
     }
 
+    // Modifier vos méthodes d'attaque existantes :
     public void OnAttackPrimary(InputAction.CallbackContext context)
     {
         attackSystem.PerformAttack(0, this, rightHandTransform);
+        NotifyAttackExecuted(0);
     }
     
     public void OnAttackSecondary(InputAction.CallbackContext context)
     {
         attackSystem.PerformAttack(1, this, leftHandTransform);
+        NotifyAttackExecuted(1);
     }
     
     public void OnAttackSpecial(InputAction.CallbackContext context)
     {
         attackSystem.PerformAttack(2, this, attachTo: mouth);
+        NotifyAttackExecuted(2);
     }
 }

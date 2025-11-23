@@ -4,6 +4,8 @@ using UnityEngine;
 public class Bush : Interactable
 {
     private FollowPlayerAround followScript;
+    private TutorialManager tutorialManager;
+
 
     [Header("L'object qui contient les baies")]
     public GameObject berries;
@@ -13,6 +15,7 @@ public class Bush : Interactable
     void Start()
     {
         followScript = gameObject.GetComponent<FollowPlayerAround>();
+        tutorialManager = FindAnyObjectByType<TutorialManager>();
     }
 
     public override void Interact(Entity entity)
@@ -24,8 +27,11 @@ public class Bush : Interactable
 
         berries.SetActive(false);
 
-        entity.Heal(3);
+        entity.Heal(50);
         Debug.Log("Le joueur a mangé les baies ! " + entity.Health);
         canEat = false;
+        
+        tutorialManager?.OnBerryEaten();
+
     }
 }
