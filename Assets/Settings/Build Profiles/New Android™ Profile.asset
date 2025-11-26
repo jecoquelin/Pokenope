@@ -24,6 +24,8 @@ MonoBehaviour:
     m_path: Assets/Level/Scenes/CharmandersCave.unity
   - m_enabled: 1
     m_path: Assets/Level/Scenes/Dungeon.unity
+  - m_enabled: 1
+    m_path: Assets/Level/Scenes/FinalScene.unity
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:
     m_Settings:
