@@ -108,3 +108,5 @@ InitTestScene*.unity*
 # --- VS Code ---
 .vscode/
 .history/
+
+Assets Imports
