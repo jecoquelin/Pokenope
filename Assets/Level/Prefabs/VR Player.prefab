@@ -100,6 +100,10 @@ PrefabInstance:
       propertyPath: m_DefaultParameters.m_FeatheringEffect
       value: 0.374
       objectReference: {fileID: 0}
+    - target: {fileID: 7846021230783709981, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      propertyPath: _cameraTransform
+      value: 
+      objectReference: {fileID: 8593251593026833054}
     m_RemovedComponents:
     - {fileID: 6441475072479597837, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
     m_RemovedGameObjects: []
@@ -286,5 +290,10 @@ Transform:
 --- !u!20 &8593251593026833051 stripped
 Camera:
   m_CorrespondingSourceObject: {fileID: 1767192439, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+  m_PrefabInstance: {fileID: 8593251591261896172}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8593251593026833054 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1767192434, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
   m_PrefabInstance: {fileID: 8593251591261896172}
   m_PrefabAsset: {fileID: 0}
