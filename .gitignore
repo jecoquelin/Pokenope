@@ -109,4 +109,13 @@ InitTestScene*.unity*
 .vscode/
 .history/
 
-Assets Imports
+# --- Pico SDK ---
+PICO-Unity-Integration-SDK-main/
+
+# Fichier extérieurs au projet
+External/*
+!External/.gitkeep
+
+Assets\ Imports/
+
+CodeCoverage

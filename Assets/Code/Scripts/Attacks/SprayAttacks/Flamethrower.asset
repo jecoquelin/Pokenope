@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98b1b7314c88147b4bd64a6a2a77cb69, type: 3}
+  m_Name: Flamethrower
+  m_EditorClassIdentifier: 
+  damage: 1
+  animationPrefab: {fileID: 6387789062964347881, guid: 5d00b9a1b20da427f9fd2bc6d09afc3d, type: 3}
+  spraySound: {fileID: 8300000, guid: ab137bfef8d5a4518b85288896de3ec5, type: 3}
