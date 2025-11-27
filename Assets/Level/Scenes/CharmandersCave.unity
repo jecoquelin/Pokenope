@@ -5951,6 +5951,14 @@ PrefabInstance:
       propertyPath: postProcessVolume
       value: 
       objectReference: {fileID: 747184999}
+    - target: {fileID: 3277420674288560481, guid: 81daa575f132f430c8ae9236a97bc7e6, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3823207486353073805, guid: 81daa575f132f430c8ae9236a97bc7e6, type: 3}
+      propertyPath: m_RayInteractor
+      value: 
+      objectReference: {fileID: 1906556853}
     - target: {fileID: 4169046281450678950, guid: 81daa575f132f430c8ae9236a97bc7e6, type: 3}
       propertyPath: m_RayInteractor
       value: 
@@ -5959,6 +5967,10 @@ PrefabInstance:
       propertyPath: m_NearFarInteractor
       value: 
       objectReference: {fileID: 1168567925}
+    - target: {fileID: 4169046281450678950, guid: 81daa575f132f430c8ae9236a97bc7e6, type: 3}
+      propertyPath: m_TeleportInteractor
+      value: 
+      objectReference: {fileID: 1906556853}
     - target: {fileID: 4328992705858955468, guid: 81daa575f132f430c8ae9236a97bc7e6, type: 3}
       propertyPath: m_IsActive
       value: 1
