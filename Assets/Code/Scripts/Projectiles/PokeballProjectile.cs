@@ -10,7 +10,7 @@ public class PokeballProjectile : Projectile
     [SerializeField] private float minCaptureChance = 0.001f; // 0.1% de chance à 100% de vie
     [Range(0f, 1f)]
     [SerializeField] private float maxCaptureChance = 1.0f; // 100% de chance à 0% de vie
-    [SerializeField] private AudioController audioController;
+    // [SerializeField] private AudioController audioController;
     
     private GameObject _body;
     protected Animation Animations;
