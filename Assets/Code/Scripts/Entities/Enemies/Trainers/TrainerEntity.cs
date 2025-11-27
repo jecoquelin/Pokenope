@@ -66,6 +66,7 @@ public class TrainerEntity : AI<TrainerStates>
     private int _currentAttackIndex = 0;
     private float _defaultStoppingDistance;
     private Vector3 _lastSeenPoint;
+    
     protected NavMeshAgent Agent;
     protected Animator Animator;
     protected GameObject Body;
@@ -152,9 +153,19 @@ public class TrainerEntity : AI<TrainerStates>
 
     public override bool TakeDamage(float amount, [CanBeNull] Entity attacker = null)
     {
-        if (!WillKillMe(amount))
-            AudioController.PlaySound("pain");
+        if (IsDead()) return false;
         
+        if (WillKillMe(amount)) 
+            return base.TakeDamage(amount, attacker);
+        
+        AudioController.PlaySound("pain", true);
+            
+        // If not already attacking, attack the attacker
+        if (!IsState(TrainerStates.Attack) && attacker != null)
+        {
+            GoAttack(attacker.gameObject);
+        }
+
         return base.TakeDamage(amount, attacker);
     }
 

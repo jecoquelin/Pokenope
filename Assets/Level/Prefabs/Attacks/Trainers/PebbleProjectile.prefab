@@ -48,6 +48,8 @@ GameObject:
   - component: {fileID: 7233749715782366682}
   - component: {fileID: 2183940040172184043}
   - component: {fileID: 4550961368839150696}
+  - component: {fileID: 7097256810559754529}
+  - component: {fileID: 4827510681561135110}
   m_Layer: 9
   m_Name: PebbleProjectile
   m_TagString: Untagged
@@ -66,7 +68,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 845067742485839466}
   m_Father: {fileID: 0}
@@ -100,9 +102,9 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2028162635880890582}
   serializedVersion: 4
-  m_Mass: 1
+  m_Mass: 1.26
   m_Drag: 0
-  m_AngularDrag: 0.05
+  m_AngularDrag: 0.5
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -116,9 +118,9 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
-  m_Interpolate: 0
+  m_Interpolate: 2
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!114 &4550961368839150696
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -134,6 +136,128 @@ MonoBehaviour:
   damage: 10
   speed: 8
   lifeTime: 5
+  audioController: {fileID: 4827510681561135110}
+  variantsContainer: {fileID: 845067742485839466}
+--- !u!82 &7097256810559754529
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2028162635880890582}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &4827510681561135110
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2028162635880890582}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 763bd6ff3a78c422db21d6b6335b7120, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundGroups:
+  - groupName: collision
+    clips:
+    - {fileID: 8300000, guid: e4840e3991b9147dc83400e5bee0985a, type: 3}
+    - {fileID: 8300000, guid: 6eca38c4b6ebb4c3f9a3544f8502f042, type: 3}
+    - {fileID: 8300000, guid: 923f9416ba361421888c25500ae94600, type: 3}
+    - {fileID: 8300000, guid: d07af876c66fb4f91a0d92fadb87603d, type: 3}
+    - {fileID: 8300000, guid: 55420bddffb414cfdbeb56ff833cee2b, type: 3}
+    - {fileID: 8300000, guid: 29483d98c25e34d39b169fca53604346, type: 3}
+    - {fileID: 8300000, guid: dc14e5c84effa4cc5a7caaa14c4032da, type: 3}
+    - {fileID: 8300000, guid: 959b6e1bc5dba499bb8f657e139d7e09, type: 3}
 --- !u!1001 &1402292578406382696
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -186,6 +310,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 9
       objectReference: {fileID: 0}
+    - target: {fileID: 2246685364413041668, guid: a5c9dca9f6bca5f44a8ebb7fcf3278d4, type: 3}
+      propertyPath: m_LODs.Array.data[2].screenRelativeHeight
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2379329014758402259, guid: a5c9dca9f6bca5f44a8ebb7fcf3278d4, type: 3}
       propertyPath: m_Name
       value: P_ENV_stone_07
@@ -235,6 +363,18 @@ PrefabInstance:
     - target: {fileID: 1977212590036824947, guid: 43cc17f2ed04ea647a723accf238631f, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2691110859120301988, guid: 43cc17f2ed04ea647a723accf238631f, type: 3}
+      propertyPath: m_FadeMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2691110859120301988, guid: 43cc17f2ed04ea647a723accf238631f, type: 3}
+      propertyPath: m_AnimateCrossFading
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2691110859120301988, guid: 43cc17f2ed04ea647a723accf238631f, type: 3}
+      propertyPath: m_LODs.Array.data[2].screenRelativeHeight
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3114323345129644204, guid: 43cc17f2ed04ea647a723accf238631f, type: 3}
       propertyPath: m_Layer
@@ -306,6 +446,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 845067742485839466}
     m_Modifications:
+    - target: {fileID: 57906909159912820, guid: dc20de3218a96ae408af314bf4b237d4, type: 3}
+      propertyPath: m_LODs.Array.data[2].screenRelativeHeight
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 629981200962708400, guid: dc20de3218a96ae408af314bf4b237d4, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -440,6 +584,10 @@ PrefabInstance:
       propertyPath: m_AnimateCrossFading
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1983584837200611689, guid: 928b21f7687a46d42b536ee661c220fa, type: 3}
+      propertyPath: m_LODs.Array.data[2].screenRelativeHeight
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2715631718209777086, guid: 928b21f7687a46d42b536ee661c220fa, type: 3}
       propertyPath: m_Name
       value: P_ENV_stone_01
@@ -540,6 +688,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7404110331638631792, guid: 526b0566b67884646a0d82d24659e439, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7976773826783796148, guid: 526b0566b67884646a0d82d24659e439, type: 3}
+      propertyPath: m_LODs.Array.data[2].screenRelativeHeight
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

@@ -11,7 +11,8 @@ static_ffmpeg.add_paths()
 
 SUPPORTED_FORMATS = {
     '.mp3': 'libmp3lame',
-    '.ogg': 'libvorbis'
+    '.ogg': 'libvorbis',
+    '.wav': 'pcm_s16le'
 }
 
 def get_current_peak(file_path):

@@ -7,9 +7,10 @@ public class PokeballProjectile : Projectile
     
     [Header("Capture Settings")]
     [Range(0f, 1f)]
-    [SerializeField] private float minCaptureChance = 0.1f; // 10% de chance à 100% de vie
+    [SerializeField] private float minCaptureChance = 0.001f; // 0.1% de chance à 100% de vie
     [Range(0f, 1f)]
     [SerializeField] private float maxCaptureChance = 1.0f; // 100% de chance à 0% de vie
+    [SerializeField] private AudioController audioController;
     
     private GameObject _body;
     protected Animation Animations;
@@ -28,6 +29,14 @@ public class PokeballProjectile : Projectile
         CaptureClip = Animations.GetClip("PokeballCapturing");
     }
     
+    protected override void OnCollisionEnter(Collision other)
+    {
+        if (other.gameObject.layer != LayerMask.NameToLayer("Entity"))
+            PlayCollisionSound();
+        
+        OnOverlap(other.gameObject);
+    }
+    
     protected override void OnOverlap(GameObject other)
     {
         if (IsCapturing) return;
@@ -44,6 +53,7 @@ public class PokeballProjectile : Projectile
             // Make the pokeball bounce off the entity
             var bounce = (transform.position - entity.transform.position).normalized;
             SetDirection(bounce);
+            audioController.PlaySound("miss");
 
             // On utilise la variable au lieu d'une valeur fixe
             Rb.AddForce(bounce * Random.Range(.6f, 1f) * 5f, ForceMode.Impulse);
@@ -99,31 +109,25 @@ public class PokeballProjectile : Projectile
     
     private IEnumerator CapturePlayerSequenceCoroutine(Entity entityToCapture)
     {
+        var player = entityToCapture.GetComponent<PlayerEntity>();
+        player.OnPreCapture();
+        player.SetInvincible(true);
+        
         Animations.Play(OpeningClip.name);
         
-        yield return new WaitForSeconds(OpeningClip.length / 2);
-
-        if (entityToCapture.CompareTag("Player"))
-        {
-            var player = entityToCapture.GetComponent<PlayerEntity>();
-            player.OnCapturedByPokeball();
-        }
-        else
-        {
-            Destroy(entityToCapture.gameObject);
+        yield return new WaitForSeconds(OpeningClip.length * .4f);
+        
+        var effect = entityToCapture.GetComponent<PlayerCaptureEffect>();
+        if (effect == null) yield break;
+        
+        Animations.Stop();
             
-            yield return new WaitForSeconds(OpeningClip.length / 2);
-        
-            Rb.useGravity = true;
-            Rb.isKinematic = false;
-        
-            // Wait until the pokeball touch the ground
-            while (Rb.linearVelocity.y > 0.01f) yield return null;
-        
-            Animations.Play(CaptureClip.name);
-        
-            yield return new WaitForSeconds(CaptureClip.length);
-            Destroy(gameObject);
-        }
+        effect.TriggerCapture(transform); // 'this.transform' est la position de la ball
+            
+        yield return new WaitForSeconds(1.25f);
+            
+        player.OnCapturedByPokeball();
+            
+        Destroy(gameObject);
     }
 }

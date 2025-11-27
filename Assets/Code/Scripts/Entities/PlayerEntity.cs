@@ -135,13 +135,19 @@ public class PlayerEntity : Entity
         // Custom death behavior for player
         hudGameObject.SetActive(false);
         gameOverManager.ShowGameOver("Vous êtes mort !");
+        AudioController.PlaySound("gameover");
+    }
+
+    public void OnPreCapture()
+    {
+        SetHealth(0);
+        hudGameObject.SetActive(false);
     }
 
     public void OnCapturedByPokeball()
     {
-        SetHealth(0);
-        hudGameObject.SetActive(false);
-        gameOverManager.ShowGameOver("Vous avez été capturé :( \nMerci d'avoir essayé !");
+        gameOverManager.ShowGameOver("Vous avez été capturé :C\nMerci d'avoir essayé !");
+        AudioController.PlaySound("gameover");
     }
     
     public void SetCurrentInteractable([CanBeNull] Interactable interactable = null)

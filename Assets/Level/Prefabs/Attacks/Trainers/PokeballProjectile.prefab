@@ -4967,6 +4967,7 @@ GameObject:
   - component: {fileID: 6130651094941139032}
   - component: {fileID: 1821124366812117072}
   - component: {fileID: 6036910871634626735}
+  - component: {fileID: 7826147404501935002}
   m_Layer: 9
   m_Name: PokeballProjectile
   m_TagString: Untagged
@@ -4999,9 +5000,9 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7244826144146102471}
   serializedVersion: 4
-  m_Mass: 1
+  m_Mass: 35.58
   m_Drag: 0
-  m_AngularDrag: 0.05
+  m_AngularDrag: 0
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -5015,9 +5016,9 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
-  m_Interpolate: 0
+  m_Interpolate: 2
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!135 &1821124366812117072
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -5025,7 +5026,7 @@ SphereCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7244826144146102471}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 33bfedb95f7ab401f8cf4e2aeb760fef, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -5054,8 +5055,107 @@ MonoBehaviour:
   damage: 10
   speed: 10
   lifeTime: 5
-  minCaptureChance: 0.1
+  audioController: {fileID: 262246351577686259}
+  minCaptureChance: 0.001
   maxCaptureChance: 1
+  audioController: {fileID: 262246351577686259}
+--- !u!82 &7826147404501935002
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7244826144146102471}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1001 &8255580737798177989
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5236,6 +5336,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4905682638172036355}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 262246351577686259}
   m_SourcePrefab: {fileID: 100100000, guid: eb3b3167fb4e6482eac8a0a0424bf8b0, type: 3}
 --- !u!4 &8438355427585549102 stripped
 Transform:
@@ -5377,3 +5480,22 @@ MonoBehaviour:
   soundClips:
   - {fileID: 8300000, guid: de8c76bdb51e248f38e4187f57da9804, type: 3}
   - {fileID: 8300000, guid: aa9869e35d5a6425084079796de2d232, type: 3}
+--- !u!114 &262246351577686259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9102020179994982804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 763bd6ff3a78c422db21d6b6335b7120, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundGroups:
+  - groupName: miss
+    clips:
+    - {fileID: 8300000, guid: 56b75398f9d994482a9750127020e0b9, type: 3}
+  - groupName: collision
+    clips:
+    - {fileID: 8300000, guid: 055676aeb5a50413f8f957450cc68f63, type: 3}
