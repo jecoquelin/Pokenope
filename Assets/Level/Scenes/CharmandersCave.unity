@@ -655,7 +655,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 412e729cea688f9469999d81e0df1894, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  tutorialPanel: {fileID: 1281445838}
+  tutorialPanel: {fileID: 1771945163}
   instructionText: {fileID: 936075645}
   playerTransform: {fileID: 2078876001}
   playerEntity: {fileID: 2078876009}
@@ -664,15 +664,13 @@ MonoBehaviour:
   checkInterval: 0.5
   successDelay: 1.5
   tutorialInstructions:
-  - "Bienvenue dans le tutoriel !\nUtilisez le stick analogique gauche ou les touches
-    ZQSD pour vous d\xE9placer vers la gauche"
-  - "D\xE9placez-vous vers la droite"
-  - Avancez droit devant vous
-  - Tournez-vous (stick droit ou souris)
-  - "Lancez votre attaque de base (g\xE2chette droite ou clic gauche)"
-  - "Lancez votre attaque secondaire (g\xE2chette gauche ou touche E)"
-  - "Lancez votre attaque sp\xE9ciale (deux g\xE2chettes ou touche R)"
-  - Approchez-vous d'un buisson avec des baies et appuyez sur F pour les manger
+  - "Bienvenue dans le tutoriel !\nUtilisez le stick analogique gauche pour vous
+    d\xE9placer"
+  - Tournez-vous (stick droit)
+  - "Lancez votre attaque de base (g\xE2chette droite)"
+  - "Lancez votre attaque secondaire (g\xE2chette gauche)"
+  - "Lancez votre attaque sp\xE9ciale (deux g\xE2chettes)"
+  - Approchez-vous d'un buisson avec des baies pour les manger
 --- !u!4 &144379537
 Transform:
   m_ObjectHideFlags: 0
@@ -5179,11 +5177,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 15ba3a681d3f92a4b95b6d8ade3315e2, type: 3}
---- !u!1 &1281445838 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7496447326151015386, guid: 81daa575f132f430c8ae9236a97bc7e6, type: 3}
-  m_PrefabInstance: {fileID: 1359344783}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1303594220
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7248,6 +7241,11 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.83460593, y: 0.7508879, z: 0.75648475}
   m_Center: {x: -0.020569086, y: 0.37544394, z: -0.0063988417}
+--- !u!1 &1771945163 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6959814430166143937, guid: 81daa575f132f430c8ae9236a97bc7e6, type: 3}
+  m_PrefabInstance: {fileID: 1359344783}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1773569909
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8913,7 +8911,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5551645489419816123, guid: 81daa575f132f430c8ae9236a97bc7e6, type: 3}
   m_PrefabInstance: {fileID: 1359344783}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1771945163}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1af0aaa8952c486fb1a8f4d4921e17b5, type: 3}
