@@ -655,7 +655,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 412e729cea688f9469999d81e0df1894, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  tutorialPanel: {fileID: 1771945163}
+  tutorialPanel: {fileID: 1359344784}
   instructionText: {fileID: 936075645}
   playerTransform: {fileID: 2078876001}
   playerEntity: {fileID: 2078876009}
@@ -5545,7 +5545,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6959814430166143938, guid: 81daa575f132f430c8ae9236a97bc7e6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 139.749
+      value: 140.1
       objectReference: {fileID: 0}
     - target: {fileID: 6959814430166143938, guid: 81daa575f132f430c8ae9236a97bc7e6, type: 3}
       propertyPath: m_LocalPosition.y
@@ -5553,11 +5553,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6959814430166143938, guid: 81daa575f132f430c8ae9236a97bc7e6, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 58.29
+      value: 57.868
       objectReference: {fileID: 0}
     - target: {fileID: 6959814430166143938, guid: 81daa575f132f430c8ae9236a97bc7e6, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.5371166
+      value: -0.20925644
       objectReference: {fileID: 0}
     - target: {fileID: 6959814430166143938, guid: 81daa575f132f430c8ae9236a97bc7e6, type: 3}
       propertyPath: m_LocalRotation.x
@@ -5565,7 +5565,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6959814430166143938, guid: 81daa575f132f430c8ae9236a97bc7e6, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.843508
+      value: 0.9778608
       objectReference: {fileID: 0}
     - target: {fileID: 6959814430166143938, guid: 81daa575f132f430c8ae9236a97bc7e6, type: 3}
       propertyPath: m_LocalRotation.z
@@ -5577,7 +5577,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6959814430166143938, guid: 81daa575f132f430c8ae9236a97bc7e6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 244.975
+      value: 204.158
       objectReference: {fileID: 0}
     - target: {fileID: 6959814430166143938, guid: 81daa575f132f430c8ae9236a97bc7e6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -5588,6 +5588,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 81daa575f132f430c8ae9236a97bc7e6, type: 3}
+--- !u!1 &1359344784 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7496447326151015386, guid: 81daa575f132f430c8ae9236a97bc7e6, type: 3}
+  m_PrefabInstance: {fileID: 1359344783}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1426947240
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7241,11 +7246,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.83460593, y: 0.7508879, z: 0.75648475}
   m_Center: {x: -0.020569086, y: 0.37544394, z: -0.0063988417}
---- !u!1 &1771945163 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6959814430166143937, guid: 81daa575f132f430c8ae9236a97bc7e6, type: 3}
-  m_PrefabInstance: {fileID: 1359344783}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1773569909
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8911,7 +8911,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5551645489419816123, guid: 81daa575f132f430c8ae9236a97bc7e6, type: 3}
   m_PrefabInstance: {fileID: 1359344783}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1771945163}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1af0aaa8952c486fb1a8f4d4921e17b5, type: 3}
