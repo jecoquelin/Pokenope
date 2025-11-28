@@ -21,7 +21,7 @@ public class TutorialManager : MonoBehaviour, ITutorialObserver
     [Header("Tutorial Steps")]
     [SerializeField] private string[] tutorialInstructions = {
         "Bienvenue dans le tutoriel !\nUtilisez le stick analogique gauche pour vous déplacer",
-        "Tournez-vous (stick droit ou souris)",
+        "Tournez-vous (stick droit)",
         "Lancez votre attaque de base (gâchette droite)",
         "Lancez votre attaque secondaire (gâchette gauche)",
         "Lancez votre attaque spéciale (deux gâchettes)",
