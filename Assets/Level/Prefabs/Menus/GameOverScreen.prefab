@@ -49,7 +49,7 @@ MonoBehaviour:
   winnerText: {fileID: 3594329030517908523}
   quitButton: {fileID: 1131412084536981357}
   replayButton: {fileID: 6433345212325425239}
-  targetSceneName: CharmandersCave
+  targetSceneName: Dungeon
   gameOverSceneName: GameOverScreen
   victorySceneName: Victory
   activeOnStart: 0
