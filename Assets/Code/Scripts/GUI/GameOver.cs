@@ -11,31 +11,45 @@ public class GameOver : MonoBehaviour
     public Button replayButton;
 
     [SerializeField] private string targetSceneName; // Nom de la scène de destination
-
+    [SerializeField] private string gameOverSceneName; // Nom de la scène de Game Over
+    [SerializeField] private string victorySceneName; // Nom de la scène de Victoire
+    [SerializeField] private bool activeOnStart = false;
 
     void Start()
     {
-        canva.SetActive(false);
+        canva.SetActive(activeOnStart);
         quitButton.onClick.AddListener(QuitGame);
         replayButton.onClick.AddListener(RestartGame);
+
+        if (activeOnStart)
+        {
+            winnerText.text = GameSessionData.Message;
+        }
     }
 
-    public void ShowGameOver(string message)
+    public void ShowGameOver(string message, bool isVictory = false)
     {
-        winnerText.text = message;
-        canva.SetActive(true);
+        GameSessionData.IsVictory = isVictory;
+        GameSessionData.Message = message;
+        if (isVictory)
+        {
+            SceneManager.LoadScene(victorySceneName);
+        }
+        else
+        {
+            SceneManager.LoadScene(gameOverSceneName);
+        }
+        // winnerText.text = message;
+        // canva.SetActive(true);
     }
 
     public void QuitGame()
     {
-        Debug.Log("Quitter le jeu...");
         Application.Quit();
     }
 
     public void RestartGame()
     {
-        Debug.Log("Restart le jeu...");
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         SceneManager.LoadScene(targetSceneName);
     }
 }

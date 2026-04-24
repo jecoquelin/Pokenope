@@ -78,7 +78,7 @@ public class Altar : Interactable
             Debug.Log("Pierre reposée sur cet autel !");
             if (endOfGame) {
                 // TODO lancer la fin du jeu
-                gameOverManager.ShowGameOver("Bravo vous avez sauvé tous les Pokémon\n\nMerci d'avoir joué !");
+                gameOverManager.ShowGameOver("Bravo vous avez sauvé tous les Pokémon\n\nMerci d'avoir joué !", true);
             }
         }));
     }
