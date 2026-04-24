@@ -20,16 +20,13 @@ public class TutorialManager : MonoBehaviour, ITutorialObserver
 
     [Header("Tutorial Steps")]
     [SerializeField] private string[] tutorialInstructions = {
-        "Bienvenue dans le tutoriel !\nUtilisez le stick analogique gauche ou les touches ZQSD pour vous déplacer vers la gauche",
-        "Déplacez-vous vers la droite",
-        "Avancez droit devant vous",
-        "Tournez-vous (stick droit ou souris)",
-        "Lancez votre attaque de base (gâchette droite ou clic gauche)",
-        "Lancez votre attaque secondaire (gâchette gauche ou touche E)",
-        "Lancez votre attaque spéciale (deux gâchettes ou touche R)",
-        "Approchez-vous d'un buisson avec des baies et appuyez sur F pour les manger"
+        "Bienvenue dans le tutoriel !\nUtilisez le stick analogique gauche pour vous déplacer",
+        "Tournez-vous (stick droit)",
+        "Lancez votre attaque de base (gâchette droite)",
+        "Lancez votre attaque secondaire (gâchette gauche)",
+        "Lancez votre attaque spéciale (deux gâchettes)",
+        "Approchez-vous d'un buisson avec des baies pour les manger"
     };
-
 
     private int currentStep = 0;
     private bool[] stepCompleted;
@@ -102,28 +99,14 @@ public class TutorialManager : MonoBehaviour, ITutorialObserver
 
         switch (currentStep)
         {
-            case 0: // Déplacement gauche
-                if (movement.x < -minMovementDistance)
+            case 0: // Déplacement général
+                if (movement.magnitude > minMovementDistance)
                 {
                     CompleteStep();
                 }
                 break;
 
-            case 1: // Déplacement droite
-                if (movement.x > minMovementDistance)
-                {
-                    CompleteStep();
-                }
-                break;
-
-            case 2: // Déplacement avant
-                if (movement.z > minMovementDistance)
-                {
-                    CompleteStep();
-                }
-                break;
-
-            case 3: // Rotation
+            case 1: // Rotation
                 float rotationDifference = Mathf.Abs(Mathf.DeltaAngle(lastRotationY, currentRotationY));
                 if (rotationDifference > minRotationAngle)
                 {
@@ -131,19 +114,19 @@ public class TutorialManager : MonoBehaviour, ITutorialObserver
                 }
                 break;
 
-            case 4: // Attaque de base
+            case 2: // Attaque de base
                 // La vérification se fait via OnAttackExecuted
                 break;
 
-            case 5: // Attaque secondaire
+            case 3: // Attaque secondaire
                 // La vérification se fait via OnAttackExecuted
                 break;
 
-            case 6: // Attaque spéciale
+            case 4: // Attaque spéciale
                 // La vérification se fait via OnAttackExecuted
                 break;
             
-            case 7: // Manger une baie
+            case 5: // Manger une baie
                 // Géré par OnBerryEaten
                 break;
         }
@@ -154,9 +137,9 @@ public class TutorialManager : MonoBehaviour, ITutorialObserver
 
     public void OnAttackExecuted(int attackIndex)
     {
-        if (!tutorialActive || currentStep < 4 || currentStep > 6) return;
+        if (!tutorialActive || currentStep < 2 || currentStep > 4) return;
 
-        if (attackIndex == currentStep - 4) // 0,1,2 correspondent aux étapes 4,5,6
+        if (attackIndex == currentStep - 2) // 0,1,2 correspondent aux étapes 2,3,4
         {
             CompleteStep();
         }
@@ -164,10 +147,9 @@ public class TutorialManager : MonoBehaviour, ITutorialObserver
     
     public void OnBerryEaten()
     {
-        if (!tutorialActive || currentStep != 7) return;
+        if (!tutorialActive || currentStep != 5) return;
         CompleteStep();
     }
-
 
     private void CompleteStep()
     {
